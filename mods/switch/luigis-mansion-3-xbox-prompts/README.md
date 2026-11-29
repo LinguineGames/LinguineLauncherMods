@@ -89,6 +89,8 @@ their bytes sit raw, block-linear with a block height of 2 GOBs, at the offsets 
 the update's `global.patch` (a binary patch the game applies itself) was not read, so an offset could move once it is
 applied, though every confirmed icon matched the 1.4.0 recording without it.
 
-**The font page has no source found**: its bytes are not in the inflated `global.data`, `init.data` or
-`Hotel/TitleScreen_Normal.data`. It may be in a scene not searched, in the update's patch, or built by the game while
-running. A recording is needed for it.
+**The font page is in `romfs/init.data`**: inflated (the same `zlib` as `global.data`), its bytes sit raw at
+offset 111,013,256, block-linear with a block height of 16 GOBs (`zlib`, `offset:111013256`, `blocklinear:16`).
+Unswizzled there and hashed as the core does, it gave the recorded `A03E01CA7C262AB3`: **confirmed**. An earlier
+search missed it; the base file is enough, as for the icons (the update's `init.patch` was not applied, and the
+1.4.0 recording matched without it). With it every texture of the one group has a source.

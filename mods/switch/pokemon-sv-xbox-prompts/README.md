@@ -93,3 +93,18 @@ The core log: `Texture replacement: 8 textures from "...Scarlet Xbox prompts\tex
 (mod off, then on): title PRESS (A) BUTTON, then PRESS (B) BUTTON; summary (A) Change Moves, (Y) Rearrange Moves,
 (B) Back, then (B) Change Moves, (X) Rearrange Moves, (A) Back; Rotom Phone (Y) exit and (X) →, then (X) exit
 and (Y) →.
+
+## Where the textures live in the game file (`source`): none, Oodle
+
+Violet keeps nearly the whole romfs in Game Freak's `romfs/arc/data.trpfs` (8 GB in Violet 4.0.0), with its index
+`romfs/arc/data.trpfd`: a FlatBuffers table of file hashes, the names of 23,589 `.trpak` packs, which pack holds each
+file, and each pack's size; `data.trpfs` begins `ONEPACK` and ends with a table of the packs' hashes and offsets. A
+`.trpak` is a FlatBuffers table of files, each with a compression kind, a size and its bytes. Thirteen packs read from
+across Violet 4.0.0's file (110 files) give every file compression kind 3, whose bytes begin `8C 06`: **Oodle Kraken**, RAD Game Tools' proprietary
+compression. No chain step follows it, and none is planned (the format takes no proprietary library), so the
+recipes have no `source`: the mod is built from a recording only, and with no source for any group the games are
+hidden in the launcher. Scarlet's file was not read; it is expected to be the same.
+
+Not checked: whether any of the button textures sits in a pack of another compression kind (no uncompressed or
+zstd file was met in those thirteen), and which packs hold them (the packs' hashes in `data.trpfs` are not the
+FNV-1a 64 of their names as `data.trpfd` spells them, so no pack was found by name).
