@@ -16,8 +16,12 @@ base game with the v65536 update laid over it (the launcher found the update bes
 
 Every texture of the recording (not render targets) was decoded and looked at as contact sheets.
 
-Not reached: the Chamber Dungeon (Dampé's shack), the dungeons, the crane game, an item set in the X or Y slot,
-the amiibo page. Instead the game file's UI archives were searched for every button texture (below).
+A second session (2026-11-28) went on from the autosave to the sword on Toronbo Shores and the System page with it
+held ("(B) Attack" appeared beside "(A) Confirm").
+
+Not reached: the Chamber Dungeon (Dampé's shack), the dungeons, the crane game, an item set in the X or Y slot (no
+X/Y item is had before the sword, and none was reached after it), the amiibo page. Instead the game file's UI
+archives were searched for every button texture (below).
 
 ## The game's face-button textures
 
@@ -32,13 +36,18 @@ textures of their own (Grezzo's UI is Nintendo's layout format: SARC archives of
 | `AEA32F99FECB2A16` | Astc4x4Srgb 48x48 | white A on a black disc (`BtnA_00^w`) | the action prompt beside Link: (A) Talk, (A) Lift, (A) Check |
 | `735CCB1E9A318528` | Bc5Unorm 48x48 | A icon, letter in R, disc in G (`BtnA_00^t`) | (A) Confirm on the System page |
 | `795854E7893B3452` | Astc4x4Srgb 562x250 | the Switch in handheld mode (`SwGrip_00`), its right Joy-Con lettered A, B, X, Y | the System page |
+| `E41E9A2E40A11631` | Bc5Unorm 48x48 | B icon, the A icon's style (`BtnB_00^t`) | (B) Attack on the System page, once the sword is held (recorded 2026-11-28, second session) |
 
-From the game file, never recorded (the recipe holds them, by the hash the game file's texture unswizzles to):
+The B icon's hash was first taken from the game file (below) and only later recorded, with the sword held: the
+recording gave the same hash. It is built from the recorded A (`replace_with`), and stays `unrecorded_ok` so a
+recording made before the sword still builds it: the System page cannot show a B beside a drawn B.
 
-- the B icon (`E41E9A2E40A11631`, `BtnB_00^t`), the A icon's partner: built from the recorded A (`unrecorded_ok`),
-  so the System page cannot show a B beside a drawn B;
+From the game file, never recorded (the recipe holds them, by the hash the game file's texture unswizzles to, the
+walk that gave the B icon's hash before it was recorded):
+
 - the X and Y icons of that style (`58EC1633316A3074`, `B689A5923C49829F`, `BtnX_00^t`, `BtnY_00^t`), used by the
-  System page's controls picture once items are set and by the opening's button page;
+  System page's controls (the B icon joined them there as "(B) Attack" once the sword was held; with no item set,
+  no X or Y line shows);
 - the greyed X and Y on a white disc (`5C7CA6D4A25889B4`, `A548F4C08B94C93C`, `BtnX_03^t`, `BtnY_03^t`), used while
   setting an item.
 
@@ -87,5 +96,6 @@ and the icons in `romfs/regionUS/common/ui/GameRegionCommon.arc` (an uncompresse
 `timg/__Combined.bntx`, textures by name). The handheld picture is in `romfs/region_common/ui/Game.arc`. Each was
 unswizzled with its BNTX block height and hashed as the core does: the font, the slot labels, the action prompt's A,
 the A icon and the handheld picture give the recorded hashes, **confirmed**. The B, X, Y and grey icons come from
-the same walk, never seen by the core: not confirmed. `Game.arc` has its own `BtnA_00^w` (`12CF6B455652E2B7`), which
+the same walk: the B icon has since been recorded with that hash, **confirmed**; the X, Y and grey ones are not
+yet seen by the core, not confirmed. `Game.arc` has its own `BtnA_00^w` (`12CF6B455652E2B7`), which
 the US game did not load; the region's copy is the one drawn.
