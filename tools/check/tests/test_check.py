@@ -1,5 +1,5 @@
 """Tests for tools/check, on small repositories made in a temporary folder. No game data: every picture is made here
-from a few bytes of one colour, every recipe is made up.
+from a few bytes of one colour, every mod file is made up.
 
     py -3.12 -I -m unittest discover -s tools/check/tests -t tools/check/tests
 """
@@ -59,24 +59,29 @@ def jpeg(width=640, height=360, sof=0xC0, extra=(), jfif=True):
 
 FAKE_CHECK = '''
 import json, os, sys
-folder = sys.argv[1]
+path = sys.argv[1]
 games = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--game"]
 out = {"failures": [], "warnings": [], "games": {}}
-for name in sorted(os.listdir(folder)):
-    if name.endswith(".rcp"):
-        data = json.load(open(os.path.join(folder, name), encoding="utf-8"))
-        if data.get("bad"):
-            out["failures"].append({"file": name, "message": "a bad recipe"})
-        out["games"][data["game"]] = {"buildable": data.get("buildable", "whole"), "groups_without_source": data.get("left", [])}
+data = json.load(open(path, encoding="utf-8"))
+if data.get("bad"):
+    out["failures"].append({"file": os.path.basename(path), "message": "a bad mod file"})
+out["games"][data["game"]] = {"buildable": data.get("buildable", "whole"), "groups_without_source": data.get("left", [])}
 print(json.dumps(out))
 '''
 
 KNOWN = {
     "known": 1,
     "systems": {"switch": {"name": "Nintendo Switch", "game_id": "^[0-9A-F]{16}$"}},
-    "core_families": {"testcore": {"name": "Test core", "formats": ["testcore.recipe"]}},
-    "formats": {"testcore.recipe": {"core_family": "testcore", "versions": [1], "kinds": {"textures": {"affects_play": False}},
-                                    "files": "^[a-z0-9-]+\\.rcp$", "check": "tools/fake_check.py", "specification": "x"}},
+    "core_families": {"testcore": {"name": "Test core", "types": ["testcore.mod", "testcore.alt"]},
+                      "othercore": {"name": "Other core", "types": ["othercore.mod"]}},
+    "types": {
+        "testcore.mod": {"core_family": "testcore", "versions": [1], "kinds": {"textures": {"affects_play": False}},
+                         "extension": "rcp", "check": "tools/fake_check.py", "specification": "x"},
+        "testcore.alt": {"core_family": "testcore", "versions": [1], "kinds": {"files": {"affects_play": True}},
+                         "extension": "rcp", "check": "tools/fake_check.py", "specification": "x"},
+        "othercore.mod": {"core_family": "othercore", "versions": [1], "kinds": {"textures": {"affects_play": False}},
+                          "extension": "zip", "check": "tools/fake_check.py", "specification": "x"},
+    },
 }
 
 GAME = "0100000000ABC000"
@@ -85,7 +90,7 @@ GAME = "0100000000ABC000"
 def mod_json(**changes):
     data = {"spec": 1, "name": "Test prompts", "description": "Made-up words for a test.",
             "games": [{"id": GAME, "name": "A test game", "versions": ["1.0.0"]}],
-            "format": {"id": "testcore.recipe", "version": 1}, "kinds": ["textures"], "revision": 1,
+            "types": [{"id": "testcore.mod", "version": 1}], "kinds": ["textures"], "revision": 1,
             "affects_play": False, "authors": ["Tester"]}
     data.update(changes)
     return data
@@ -110,14 +115,14 @@ class Repo:
         os.remove(os.path.join(self.root, *path.split("/")))
 
     def add_mod(self, mod="mods/switch/test-prompts", data=None, thumbnail=("thumbnail.jpg", None), readme=True,
-                recipe=None):
+                mod_file=None):
         self.write(f"{mod}/mod.json", data if isinstance(data, (str, bytes)) else json.dumps(data or mod_json(), indent=2))
         if thumbnail:
             name, content = thumbnail
             self.write(f"{mod}/{name}", content if content is not None else (jpeg() if name.endswith(".jpg") else png()))
         if readme:
             self.write(f"{mod}/README.md", "# Test prompts\n")
-        self.write(f"{mod}/recipe.rcp", json.dumps(recipe or {"game": GAME}))
+        self.write(f"{mod}/mod.rcp", json.dumps(mod_file or {"game": GAME}))
 
     def check(self, base=None, only=None):
         report = checker.Report()
@@ -172,13 +177,17 @@ class CheckTests(unittest.TestCase):
         self.assertEqual([m["id"] for m in listing["mods"]], ["switch/first-mod", "switch/second-mod"])
         mod = listing["mods"][1]
         self.assertEqual(mod["system"], "switch")
-        self.assertEqual(mod["core_family"], "testcore")
+        self.assertEqual(mod["types"], [{"id": "testcore.mod", "version": 1}])
+        self.assertNotIn("core_family", mod)
+        self.assertNotIn("format", mod)
         self.assertEqual(mod["games"][0]["buildable"], "whole")
         self.assertEqual(mod["thumbnail"]["path"], "mods/switch/second-mod/thumbnail.jpg")
         self.assertEqual(mod["thumbnail"]["size"], len(jpeg()))
         self.assertEqual(mod["thumbnail"]["sha256"], checker.sha256(jpeg()))
         self.assertEqual(mod["readme"]["path"], "mods/switch/second-mod/README.md")
-        self.assertEqual([f["path"] for f in mod["files"]], ["mods/switch/second-mod/recipe.rcp"])
+        self.assertEqual(mod["file"]["path"], "mods/switch/second-mod/mod.rcp")
+        self.assertEqual(mod["file"]["size"], len(json.dumps({"game": GAME})))
+        self.assertNotIn("files", mod)
         self.assertEqual(mod["warnings"], [])
         raw, packed = checker.encode_list(listing)
         self.assertEqual(gzip.decompress(packed), raw)
@@ -234,7 +243,7 @@ class CheckTests(unittest.TestCase):
 
     def test_a_folder_inside_a_mod(self):
         self.repo.add_mod()
-        self.repo.write("mods/switch/test-prompts/sub/a.rcp", "{}")
+        self.repo.write("mods/switch/test-prompts/sub/mod.rcp", "{}")
         self.assertFails(self.repo.check(), "holds files only, no folders")
 
     # mod.json
@@ -267,7 +276,7 @@ class CheckTests(unittest.TestCase):
         self.assertFails(self.repo.check(), "games[0].year is not a key")
 
     def test_a_missing_required_field(self):
-        for key in ("spec", "name", "description", "games", "format", "kinds", "revision"):
+        for key in ("spec", "name", "description", "games", "types", "kinds", "revision"):
             with self.subTest(key=key):
                 data = mod_json()
                 del data[key]
@@ -289,7 +298,11 @@ class CheckTests(unittest.TestCase):
             (mod_json(affects_play="no"), "affects_play must be a boolean"),
             (mod_json(kinds=[]), "kinds must hold at least 1"),
             (mod_json(authors=["x" * 61]), "authors[0] is 61 characters"),
-            (mod_json(format={"id": "testcore.recipe", "version": 0}), "format.version must be 1 or more"),
+            (mod_json(types=[{"id": "testcore.mod", "version": 0}]), "types[0].version must be 1 or more"),
+            (mod_json(types=[]), "types must hold at least 1"),
+            (mod_json(types=[{"id": "testcore.mod", "version": 1}] * 9), "types holds 9, at most 8"),
+            (mod_json(types=[{"id": "testcore.mod"}]), "has no \"version\""),
+            (mod_json(format={"id": "testcore.mod", "version": 1}), "mod.json.format is not a key of the spec"),
         ]
         for data, expected in cases:
             with self.subTest(expected=expected):
@@ -305,13 +318,31 @@ class CheckTests(unittest.TestCase):
 
     # known ids
 
-    def test_unknown_format_version_and_kind(self):
-        self.repo.add_mod(data=mod_json(format={"id": "other.recipe", "version": 1}))
-        self.assertFails(self.repo.check(), "format.id \"other.recipe\" is not in spec/known.json")
-        self.repo.add_mod(data=mod_json(format={"id": "testcore.recipe", "version": 2}))
-        self.assertFails(self.repo.check(), "format.version 2 is not one spec/known.json lists")
+    def test_unknown_type_version_and_kind(self):
+        self.repo.add_mod(data=mod_json(types=[{"id": "other.mod", "version": 1}]))
+        self.assertFails(self.repo.check(), "types[0].id \"other.mod\" is not in spec/known.json")
+        self.repo.add_mod(data=mod_json(types=[{"id": "testcore.mod", "version": 2}]))
+        self.assertFails(self.repo.check(), "types[0].version 2 is not one spec/known.json lists")
         self.repo.add_mod(data=mod_json(kinds=["sounds"]))
         self.assertFails(self.repo.check(), "kind \"sounds\" is not among")
+        self.repo.add_mod(data=mod_json(kinds=["files"]))
+        self.assertFails(self.repo.check(), "kind \"files\" is not among its types' kinds (textures)")
+
+    def test_several_types(self):
+        both = [{"id": "testcore.mod", "version": 1}, {"id": "testcore.alt", "version": 1}]
+        self.repo.add_mod(data=mod_json(types=both, kinds=["textures", "files"]))
+        self.assertEqual(messages(self.repo.check()), [], "two types naming one extension, kinds from either")
+        self.repo.add_mod(data=mod_json(types=[both[0], both[0]]))
+        self.assertFails(self.repo.check(), "types[1].id \"testcore.mod\" is listed twice")
+        self.repo.add_mod(data=mod_json(types=[both[0], {"id": "othercore.mod", "version": 1}]))
+        self.assertFails(self.repo.check(), "its types name different extensions for the mod file (rcp, zip)")
+
+    def test_a_known_extension_is_checked(self):
+        known = json.loads(json.dumps(KNOWN))
+        known["types"]["testcore.mod"]["extension"] = "json"
+        self.repo.write("spec/known.json", json.dumps(known))
+        self.repo.add_mod()
+        self.assertFails(self.repo.check(), "spec/known.json: testcore.mod's extension 'json'")
 
     # the thumbnail
 
@@ -346,46 +377,65 @@ class CheckTests(unittest.TestCase):
         self.repo.write("mods/switch/test-prompts/thumbnail.jpg", jpeg())
         self.assertFails(self.repo.check(), "has both thumbnail.png and thumbnail.jpg")
 
-    # the recipe
+    # the mod file
 
-    def test_the_formats_own_check_fails(self):
-        self.repo.add_mod(recipe={"game": GAME, "bad": True})
-        self.assertFails(self.repo.check(), "recipe.rcp: the format's check: a bad recipe")
+    def test_the_types_own_check_fails(self):
+        self.repo.add_mod(mod_file={"game": GAME, "bad": True})
+        self.assertFails(self.repo.check(), "mod.rcp: the type's check: a bad mod file")
 
-    def test_a_format_check_that_cannot_run(self):
+    def test_a_type_check_that_cannot_run(self):
         self.repo.write("tools/fake_check.py", "raise SystemExit(3)")
         self.repo.add_mod()
         self.assertFails(self.repo.check(), "could not run")
 
+    def test_no_mod_file(self):
+        self.repo.add_mod()
+        self.repo.remove("mods/switch/test-prompts/mod.rcp")
+        self.assertFails(self.repo.check(), "has no mod file: mod.rcp")
+
+    def test_one_mod_file_by_its_types_extension(self):
+        for name in ("recipe.json", "mod.zip", "other.rcp", "mod.rcp.bak"):
+            with self.subTest(name=name):
+                shutil.rmtree(os.path.join(self.tmp, "mods"), ignore_errors=True)
+                self.repo.add_mod()
+                self.repo.write(f"mods/switch/test-prompts/{name}", "{}")
+                self.assertFails(self.repo.check(), f"{name}: is not a file this mod may hold: mod.json, mod.rcp")
+
     # files
 
-    def test_a_file_the_format_does_not_allow(self):
+    def test_a_file_the_layout_does_not_allow(self):
         self.repo.add_mod()
         self.repo.write("mods/switch/test-prompts/notes.txt", "x")
         self.assertFails(self.repo.check(), "notes.txt: is not a file this mod may hold")
 
-    def test_binary_files_anywhere_but_thumbnails(self):
+    def test_binary_files_anywhere_but_thumbnails_and_mod_files(self):
         self.repo.add_mod()
         self.repo.write("tools/blob.bin", b"\x00\x01")
         self.repo.write("docs/latin1.md", b"caf\xe9")
         self.repo.write("tools/picture.png", png())
+        self.repo.write("mods/switch/test-prompts/mod.json.bin", b"\x00")
         report = self.repo.check()
         self.assertFails(report, "tools/blob.bin: is not a text file", "docs/latin1.md: is not a text file",
-                         "tools/picture.png: is not a text file")
+                         "tools/picture.png: is not a text file", "mod.json.bin: is not a text file")
+        self.repo.write("mods/switch/test-prompts/mod.rcp", b"\x00\x01")
+        self.assertNotIn("mod.rcp: is not a text file", "\n".join(messages(self.repo.check())),
+                         "a mod file may be binary: its type's check reads it")
 
     def test_size_caps(self):
         self.repo.add_mod()
         self.repo.write("docs/big.md", "x" * (checker.FILE_MOST + 1))
-        for i in range(5):
-            self.repo.write(f"mods/switch/test-prompts/part-{i}.rcp", "x" * (900 * 1024))
-        self.assertFails(self.repo.check(), "docs/big.md: is 1048577 bytes", "test-prompts: holds")
+        self.repo.write("mods/switch/test-prompts/README.md", "x" * (900 * 1024))
+        self.repo.write("mods/switch/test-prompts/mod.rcp", json.dumps({"game": GAME, "pad": "x" * (checker.FILE_MOST)}))
+        for i in range(4):
+            self.repo.write(f"mods/switch/test-prompts/part-{i}.md", "x" * (900 * 1024))
+        self.assertFails(self.repo.check(), "docs/big.md: is 1048577 bytes", "mod.rcp: is", "test-prompts: holds")
 
     # warnings
 
     def test_warnings_never_fail(self):
-        recipe = {"game": GAME, "buildable": "part", "left": ["X/Y"]}
+        answer = {"game": GAME, "buildable": "part", "left": ["X/Y"]}
         self.repo.add_mod(data=mod_json(games=[{"id": GAME, "name": "A test game", "versions": []}]), readme=False,
-                          recipe=recipe)
+                          mod_file=answer)
         report = self.repo.check()
         self.assertEqual(messages(report), [])
         warns = "\n".join(messages(report, "warn"))
@@ -398,10 +448,21 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(len(listing["mods"][0]["warnings"]), 3)
 
     def test_nothing_buildable_warns_hidden(self):
-        self.repo.add_mod(recipe={"game": GAME, "buildable": "none"})
+        self.repo.add_mod(mod_file={"game": GAME, "buildable": "none"})
         report = self.repo.check()
         self.assertEqual(messages(report), [])
         self.assertIn("hidden in the launcher", "\n".join(messages(report, "warn")))
+
+    def test_a_hidden_mod_may_wait_for_its_thumbnail(self):
+        self.repo.add_mod(mod_file={"game": GAME, "buildable": "none"}, thumbnail=None)
+        report = self.repo.check()
+        self.assertEqual(messages(report), [])
+        self.assertIn("has no thumbnail; allowed only while the mod is hidden", "\n".join(messages(report, "warn")))
+        self.assertIsNone(checker.make_list(self.tmp, report, "e" * 40)["mods"][0]["thumbnail"])
+        for state in ("part", "whole"):
+            with self.subTest(state=state):
+                self.repo.add_mod(mod_file={"game": GAME, "buildable": state}, thumbnail=None)
+                self.assertFails(self.repo.check(), "has no thumbnail: exactly one")
 
     # compared with main
 
@@ -415,8 +476,8 @@ class CheckTests(unittest.TestCase):
         self.repo.write("mods/switch/test-prompts/README.md", "# Changed words only\n")
         self.assertEqual(messages(self.repo.check(base="main")), [], "a README change needs no new revision")
 
-        self.repo.write("mods/switch/test-prompts/recipe.rcp", json.dumps({"game": GAME, "changed": 1}))
-        self.assertFails(self.repo.check(base="main"), "revision 1 is not raised, though recipe.rcp changed")
+        self.repo.write("mods/switch/test-prompts/mod.rcp", json.dumps({"game": GAME, "changed": 1}))
+        self.assertFails(self.repo.check(base="main"), "revision 1 is not raised, though mod.rcp changed")
 
         self.repo.write("mods/switch/test-prompts/mod.json", json.dumps(mod_json(revision=2)))
         self.assertEqual(messages(self.repo.check(base="main")), [])
@@ -459,10 +520,15 @@ class RealSpecTests(unittest.TestCase):
         known = checker.load_known(REPO, report)
         schema = checker.load_schema(REPO, report)
         self.assertEqual(messages(report), [])
-        self.assertEqual(checker.validate(schema, mod_json() | {"format": {"id": "ryulinguine.texture-recipe", "version": 1}}), [])
-        for name, fmt in known["formats"].items():
-            self.assertTrue(os.path.isfile(os.path.join(REPO, *fmt["check"].split("/"))), name)
-            self.assertIn(fmt["core_family"], known["core_families"])
+        self.assertEqual(checker.validate(schema, mod_json() | {"types": [{"id": "ryulinguine.mod", "version": 1}]}), [])
+        self.assertNotIn("formats", known)
+        self.assertEqual(known["types"]["ryulinguine.mod"]["extension"], "rlmod")
+        for name, kind in known["types"].items():
+            self.assertTrue(os.path.isfile(os.path.join(REPO, *kind["check"].split("/"))), name)
+            self.assertTrue(os.path.isfile(os.path.join(REPO, *kind["specification"].split("/"))), name)
+            self.assertIn(name, known["core_families"][kind["core_family"]]["types"])
+            self.assertRegex(kind["extension"], checker.EXTENSION)
+        self.assertFalse(os.path.exists(os.path.join(REPO, "formats")), "formats/ is replaced by types/")
 
 
 if __name__ == "__main__":
