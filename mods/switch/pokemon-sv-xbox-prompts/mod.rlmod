@@ -13,20 +13,24 @@
           "b_small": { "hash": "8C545E103DFA09BC", "format": "Bc4Unorm", "width": 32, "height": 32, "shows": "the B button, the same style (Back on every page)", "source": { "file": "romfs/arc/data.trpfs", "chain": ["trpfs:appli/data/picnic/picnic_wash_00.arc", "trpak:appli/data/picnic/picnic_wash_00.arc", "sarc:timg/__Combined.bntx", "bntx:icon_key_b_32px_00^s"], "confirmed": true } },
           "y_small": { "hash": "2F89497931BC10F4", "format": "Bc4Unorm", "width": 32, "height": 32, "shows": "the Y button, the same style (Options: Restore Defaults)", "source": { "file": "romfs/arc/data.trpfs", "chain": ["trpfs:appli/data/picnic/picnic_wash_00.arc", "trpak:appli/data/picnic/picnic_wash_00.arc", "sarc:timg/__Combined.bntx", "bntx:icon_key_y_32px_00^s"], "confirmed": true } },
           "x_small": { "hash": "4869FAA720900F03", "format": "Bc4Unorm", "width": 32, "height": 32, "shows": "the X button, the same style (Pokémon summary: X Change Nickname)", "source": { "file": "romfs/arc/data.trpfs", "chain": ["trpfs:appli/data/picnic/picnic_wash_00.arc", "trpak:appli/data/picnic/picnic_wash_00.arc", "sarc:timg/__Combined.bntx", "bntx:icon_key_x_32px_00^s"], "confirmed": true } },
-          "a_medium": { "hash": "6FD26923FB1C067C", "format": "Bc4Unorm", "width": 40, "height": 40, "shows": "the A button, 40x40, same disc-with-cut-letter style (summary, Moves and Stats: A Change Moves)", "source": { "file": "romfs/arc/data.trpfs", "chain": ["trpfs:appli/data/picnic/picnic_wash_00.arc", "trpak:appli/data/picnic/picnic_wash_00.arc", "sarc:timg/__Combined.bntx", "bntx:icon_key_a_40px_00^s"], "confirmed": true } },
-          "b_medium": { "hash": null, "format": "Bc4Unorm", "width": 40, "height": 40, "shows": "the B button at 40x40: never recorded" },
+          "a_medium": { "hash": "6FD26923FB1C067C", "format": "Bc4Unorm", "width": 40, "height": 40, "shows": "the A button, 40x40, same disc-with-cut-letter style (summary, Moves and Stats: A Change Moves); the game file has no 40x40 B", "source": { "file": "romfs/arc/data.trpfs", "chain": ["trpfs:appli/data/picnic/picnic_wash_00.arc", "trpak:appli/data/picnic/picnic_wash_00.arc", "sarc:timg/__Combined.bntx", "bntx:icon_key_a_40px_00^s"], "confirmed": true } },
+          "x_medium": { "hash": "0B7B506D457CBD49", "format": "Bc4Unorm", "width": 40, "height": 40, "shows": "the X button, 40x40, the same style; in the game file, never recorded (no screen reached showed it): its hash is the game file's texture unswizzled and hashed as the core does, and a build from the game file checks it", "source": { "file": "romfs/arc/data.trpfs", "chain": ["trpfs:appli/data/waza_remember/waza_remember_top_00.arc", "trpak:appli/data/waza_remember/waza_remember_top_00.arc", "sarc:timg/__Combined.bntx", "bntx:icon_key_x_40px_00^s"], "confirmed": true } },
+          "y_medium": { "hash": "7F34251640C5536F", "format": "Bc4Unorm", "width": 40, "height": 40, "shows": "the Y button, 40x40, the same style; in the game file, never recorded (no screen reached showed it): its hash is the game file's texture unswizzled and hashed as the core does, and a build from the game file checks it", "source": { "file": "romfs/arc/data.trpfs", "chain": ["trpfs:appli/data/picnic/picnic_wash_00.arc", "trpak:appli/data/picnic/picnic_wash_00.arc", "sarc:timg/__Combined.bntx", "bntx:icon_key_y_40px_00^s"], "confirmed": true } },
           "a_large": { "hash": "91EA5AE2851E9631", "format": "Bc5Unorm", "width": 52, "height": 70, "shows": "the A button, a tinted two-channel style: disc in G, dark letter in R, tinted by the game (seen as Y on orange and yellow pills); where the A is drawn was not seen", "source": { "file": "romfs/arc/data.trpfs", "chain": ["trpfs:appli/data/hud_buttonguide/hud_buttonguide_top_00.arc", "trpak:appli/data/hud_buttonguide/hud_buttonguide_top_00.arc", "sarc:timg/__Combined.bntx", "bntx:icon_key_a_52px_00^t"], "confirmed": true } },
-          "b_large": { "hash": null, "format": "Bc5Unorm", "width": 52, "height": 70, "shows": "the B button in that style: never recorded" },
+          "b_large": { "hash": "5519720EDD56FA28", "format": "Bc5Unorm", "width": 52, "height": 70, "shows": "the B button in that style; in the game file, never recorded (no screen reached showed it): its hash is the game file's texture unswizzled and hashed as the core does, and a build from the game file checks it", "source": { "file": "romfs/arc/data.trpfs", "chain": ["trpfs:appli/data/hud_buttonguide/hud_buttonguide_top_00.arc", "trpak:appli/data/hud_buttonguide/hud_buttonguide_top_00.arc", "sarc:timg/__Combined.bntx", "bntx:icon_key_b_52px_00^t"], "confirmed": true } },
           "y_large": { "hash": "E86AA26AABFE6009", "format": "Bc5Unorm", "width": 52, "height": 70, "shows": "the Y button in that style (Rotom Phone: the orange Y exit pill; field quest banner: Y Check; battle: Y Check Status / Move Info)", "source": { "file": "romfs/arc/data.trpfs", "chain": ["trpfs:appli/data/hud_buttonguide/hud_buttonguide_top_00.arc", "trpak:appli/data/hud_buttonguide/hud_buttonguide_top_00.arc", "sarc:timg/__Combined.bntx", "bntx:icon_key_y_52px_00^t"], "confirmed": true } },
-          "x_large": { "hash": null, "format": "Bc5Unorm", "width": 52, "height": 70, "shows": "the X button in that style: never recorded" },
+          "x_large": { "hash": "7FB59F77481B659D", "format": "Bc5Unorm", "width": 52, "height": 70, "shows": "the X button in that style; in the game file, never recorded (no screen reached showed it): its hash is the game file's texture unswizzled and hashed as the core does, and a build from the game file checks it", "source": { "file": "romfs/arc/data.trpfs", "chain": ["trpfs:appli/data/hud_buttonguide/hud_buttonguide_top_00.arc", "trpak:appli/data/hud_buttonguide/hud_buttonguide_top_00.arc", "sarc:timg/__Combined.bntx", "bntx:icon_key_x_52px_00^t"], "confirmed": true } },
           "title": { "hash": "941A1BB0CE8D2241", "format": "Bc5Unorm", "width": 450, "height": 80, "shows": "the title screen's PRESS (A) BUTTON: letters in R, the same with a glow in G", "source": { "file": "romfs/arc/data.trpfs", "chain": ["trpfs:appli/data/title/title_body_b_00.arc", "trpak:appli/data/title/title_body_b_00.arc", "sarc:timg/__Combined.bntx", "bntx:grptext_title_pressbutton_00^t"], "confirmed": true } }
         },
         "entries": [
-          { "group": "A/B, small buttons", "name": "the A button (small) shown as B", "texture": "a_small", "replace_with": "b_small" },
-          { "group": "A/B, small buttons", "name": "the B button (small) shown as A", "texture": "b_small", "replace_with": "a_small" },
-
+          { "group": "A/B", "name": "the A button (small) shown as B", "texture": "a_small", "replace_with": "b_small" },
+          { "group": "A/B", "name": "the B button (small) shown as A", "texture": "b_small", "replace_with": "a_small" },
+          { "group": "A/B", "name": "the A button (40x40) shown as B, drawn: the game file has no 40x40 B", "texture": "a_medium",
+            "draw": [ { "letter": { "channel": 0, "rect": [1, 1, 38, 38], "mask": "holes" }, "from": { "texture": "b_small", "channel": 0, "rect": [1, 1, 30, 30], "mask": "holes" } } ] },
+          { "group": "A/B", "name": "the A button (tinted) shown as B", "texture": "a_large", "replace_with": "b_large" },
+          { "group": "A/B", "name": "the B button (tinted) shown as A", "texture": "b_large", "replace_with": "a_large" },
           {
-            "group": "title screen",
+            "group": "A/B",
             "name": "PRESS (A) BUTTON shown with B",
             "texture": "title",
             "draw": [
@@ -35,23 +39,12 @@
             ]
           },
 
-          { "group": "X/Y, small buttons", "name": "the Y button (small) shown as X", "texture": "y_small", "replace_with": "x_small" },
-          { "group": "X/Y, small buttons", "name": "the X button (small) shown as Y", "texture": "x_small", "replace_with": "y_small" },
-
-          { "group": "A/B, 40x40 buttons", "name": "the A button (40x40) shown as B", "texture": "a_medium",
-            "unpaired_ok": "no 40x40 B was ever loaded; left alone, the summary shows this A beside the small B drawn as A",
-            "draw": [ { "letter": { "channel": 0, "rect": [1, 1, 38, 38], "mask": "holes" }, "from": { "texture": "b_small", "channel": 0, "rect": [1, 1, 30, 30], "mask": "holes" } } ] },
-          { "group": "A/B, 40x40 buttons", "name": "the B button (40x40) shown as A", "texture": "b_medium", "replace_with": "a_medium" },
-
-          { "group": "A/B, large buttons", "name": "the A button (large) shown as B", "texture": "a_large",
-            "unpaired_ok": "no B in this style was ever loaded; left alone, an A here would sit beside small Bs drawn as A",
-            "draw": [ { "letter": { "channel": 0, "rect": [0, 0, 52, 70], "mask": "dark" }, "from": { "texture": "b_small", "channel": 0, "rect": [1, 1, 30, 30], "mask": "holes" } } ] },
-          { "group": "A/B, large buttons", "name": "the B button (large) shown as A", "texture": "b_large", "replace_with": "a_large" },
-
-          { "group": "X/Y, large buttons", "name": "the Y button (large) shown as X", "texture": "y_large",
-            "unpaired_ok": "no X in this style was ever loaded; left alone, the Rotom Phone shows this Y beside the small X drawn as Y",
-            "draw": [ { "letter": { "channel": 0, "rect": [0, 0, 52, 70], "mask": "dark" }, "from": { "texture": "y_large", "channel": 0, "rect": [0, 0, 52, 70], "mask": "dark", "transform": "mirror_top" } } ] },
-          { "group": "X/Y, large buttons", "name": "the X button (large) shown as Y", "texture": "x_large", "replace_with": "y_large" }
+          { "group": "X/Y", "name": "the Y button (small) shown as X", "texture": "y_small", "replace_with": "x_small" },
+          { "group": "X/Y", "name": "the X button (small) shown as Y", "texture": "x_small", "replace_with": "y_small" },
+          { "group": "X/Y", "name": "the Y button (40x40) shown as X", "texture": "y_medium", "replace_with": "x_medium" },
+          { "group": "X/Y", "name": "the X button (40x40) shown as Y", "texture": "x_medium", "replace_with": "y_medium" },
+          { "group": "X/Y", "name": "the Y button (tinted) shown as X", "texture": "y_large", "replace_with": "x_large" },
+          { "group": "X/Y", "name": "the X button (tinted) shown as Y", "texture": "x_large", "replace_with": "y_large" }
         ]
       }
     },
