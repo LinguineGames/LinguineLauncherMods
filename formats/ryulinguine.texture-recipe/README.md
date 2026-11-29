@@ -101,6 +101,8 @@ section here and a new version in `spec/known.json`; a field an older builder ma
   `zstd:<dictionary>` for a zstd frame made with one of the game's dictionaries, where `<dictionary>` is a romfs path, then `|` and the steps from that file to the dictionary (for example Tears of the Kingdom's `zstd:romfs/Pack/ZsDic.pack.zs|zstd|sarc:zs.zsdic`),
   `yaz0`, `sarc:<member path>`, `bffnt:bntx` for the BNTX inside a font, `bntx:<name or index>`, `layer:<n>` for
   one layer of an array; for an engine with no named containers, `zlib` for a file of zlib streams laid end to end (with up to 7 zero bytes of padding between streams, as Luigi's Mansion 3's `global.data` has),
+  or, after an `offset:<n>`, the streams from that byte of the file on (one zlib stream inside a container no step reads,
+  as in Donkey Kong Country: Tropical Freeze's packs),
   `offset:<n>` for the texture's first byte in what they inflate to, and `blocklinear:<block height in GOBs>` for how
   its first level is swizzled there; for Retro Studios' RFRM packs (Metroid Prime Remastered), `pack:TXTR:<asset id>`
   for the member by its 16-byte asset ID in hex, `gpu-lzss` for the LZSS of 4-byte units its GPU section is
