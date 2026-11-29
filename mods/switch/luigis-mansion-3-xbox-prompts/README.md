@@ -55,9 +55,11 @@ ZR, SL, SR, Plus, Minus, Home, the stick icons.
   (below), but they were never loaded in this recording, so the A and X are drawn rather than replaced.
 - These change the first level only (`levels_ok`): the icons are drawn at about 40 pixels on a 1080p screen, from the
   first level.
-- **Groups**: the font and the four recorded icons are one group (built together). The flat B, the flat Y, the other
-  raised X/Y and each raised A are groups of their own, built when a recording holds them: the flat B becomes the A
-  (replace_with), the flat Y the X, the raised X and Y exchange, a raised A shows a B drawn in.
+- **Groups**: the font, the four recorded icons, the flat B, the flat Y and the other raised X/Y are **one group**, built
+  together or not at all: the flat B becomes the A (replace_with), the flat Y the X, the raised X and Y exchange. They
+  were separate groups once, but a builder that can reach the flat B and Y from the game file (and not the font) then
+  swapped B to A while the A icon stayed A: two As on one screen, worse than no swap. Each raised A (a B drawn in) stays
+  a group of its own: the game has no raised B, so it can never show two Bs.
 
 In the game, mod off then on (shots in the session scratchpad):
 
