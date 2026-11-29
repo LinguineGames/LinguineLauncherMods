@@ -86,8 +86,16 @@ at the start, block height 1 GOB for these 36x36 icons. The chain is written `pa
 - The in-game icons are in `romfs/Preload/MPR1/GuiSysMP1.pak` (also in `romfs/UI/MPR1/UIMP1.pak`), the front end's
   in `romfs/Preload/MPRT/PreloadFrontEndMPT.pak`. Unswizzled and hashed, every recorded icon matched its recorded
   hash: **confirmed** (and the 92x92 title tiles and 256x512 pictures of `StartupUI.pak` matched too).
-- Some textures of `GuiSysMP1.pak` (27, none of them button icons) stop the LZSS reader above, so the packing has a
-  second form not worked out.
-- **The Joy-Con picture has no source found**: it is not in the five UI packs read (`StartupUI.pak`,
-  `GuiSysMP1.pak`, `UIMP1.pak`, `PreloadMPT.pak`, `PreloadFrontEndMPT.pak`); it may be in
-  `romfs/Preload/DuplicateData.pak` (1.6 GB) or a world pack, not searched.
+- **The GPU section is one or more chunks**, each a 4-byte kind (3 for this LZSS) and then its LZSS stream; the
+  stream does not mark its own end, so a chunk ends where it has unpacked its share. A texture of one level has one
+  chunk (the icons above). A texture with more levels has its smaller levels, block-linear, in the
+  first chunk and its first level alone in the next: for a 1024x1024 BC7 texture of 11 levels, 351,744 bytes and then
+  1,048,576. A reader that runs one stream over the whole section (as the textures above allow) breaks at the second
+  chunk's kind word: most likely the "second form" an earlier reading met in 27 textures of `GuiSysMP1.pak`.
+- **The Joy-Con picture is in `romfs/Preload/MPR1/GuiSysMP1.pak`**, asset `39f68c7b9c755643978ee4ba770b3e9b` (format
+  `0x54`, 1024x1024, 11 levels): its second chunk, unswizzled with a block height of 16 GOBs and hashed as the core
+  does, gave the recorded `387A5BA774B86EFE`. It has **no `source` yet**, because no defined step reaches it: `gpu-lzss`
+  is defined for a section of one chunk. Needed: `gpu-lzss` defined over every chunk of the section, laid end to end,
+  each chunk's unpacked size known from the `HEAD` (the block-linear sizes of the levels it holds); the source would
+  then be `"chain": ["pack:TXTR:39f68c7b9c755643978ee4ba770b3e9b", "gpu-lzss", "offset:351744", "blocklinear:16"]`.
+  Until a format version defines that, the picture is built from the recording only.
