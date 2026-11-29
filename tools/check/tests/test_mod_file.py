@@ -202,6 +202,10 @@ class ModFileCheckTests(unittest.TestCase):
             ["pack:TXTR:39f68c7b9c755643978ee4ba770b3e9b", "gpu-lzss:351744,1048576", "offset:351744", "blocklinear:16"],
             ["zstd:romfs/Pack/ZsDic.pack.zs|zstd|sarc:zs.zsdic", "sarc:a", "bntx:b", "layer:2"],
             ["yaz0", "sarc:a.bffnt", "bffnt:bntx", "bntx:0", "layer:0"],
+            ["trpfs:ui/made/up.bntx", "trpak:ui/made/up.bntx", "bntx:a"],
+            ["trpfs:00C0FFEE00C0FFEE", "trpak:00C0FFEE00C0FFEE", "bntx:0"],
+            ["offset:16", "oodle-kraken:4096", "bntx:0"],
+            ["oodle-kraken:0", "blocklinear:1"],
         ]
         for steps in good:
             with self.subTest(steps=steps):
@@ -218,6 +222,12 @@ class ModFileCheckTests(unittest.TestCase):
             (["gpu-lzss:" + ",".join(["4"] * 17), "blocklinear:1"], "is not a chain step"),
             (["zstd:romfs/a|bntx:0", "bntx:0"], "is not a step to a dictionary"),
             (["sarc:" + "x" * 513, "bntx:0"], "long or unprintable argument"),
+            (["trpfs", "bntx:0"], "is not a chain step"),
+            (["trpak", "bntx:0"], "is not a chain step"),
+            (["yaz0", "trpfs:a", "bntx:0"], "comes only first"),
+            (["oodle-kraken", "bntx:0"], "is not a chain step"),
+            (["oodle-kraken:268435457", "bntx:0"], "is not a chain step"),
+            (["oodle-kraken:-1", "bntx:0"], "is not a chain step"),
         ]
         for steps, expected in bad:
             with self.subTest(steps=steps):

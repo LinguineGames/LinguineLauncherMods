@@ -154,12 +154,13 @@ Each step is a string, `<kind>` or `<kind>:<argument>`; an argument is 1 to 512 
 chain      = container* texture
 container  = "yaz0" | "zstd" | "zstd:" dictionary | "sarc:" member | "bffnt:bntx"
            | "zlib" | "offset:" number | "pack:TXTR:" asset-id | "gpu-lzss" [ ":" share { "," share } ]
+           | "oodle-kraken:" size | "trpfs:" file | "trpak:" file
 texture    = "bntx:" name-or-index [ "layer:" number ] | "blocklinear:" gobs
 dictionary = "romfs/" path { "|" ( "yaz0" | "zstd" | "sarc:" member | "offset:" number ) }
 ```
 
-The chain ends at a texture, and only there: `bntx` (with `layer` after it), or `blocklinear`. Any other order is
-refused. A step a core does not build yet leaves its groups out ("update the core"), never the whole file.
+The chain ends at a texture, and only there: `bntx` (with `layer` after it), or `blocklinear`; `trpfs` comes only
+first. Any other order is refused. A step a core does not build yet leaves its groups out ("update the core"), never the whole file.
 
 | Step | What it reads |
 |---|---|
@@ -175,6 +176,9 @@ refused. A step a core does not build yet leaves its groups out ("update the cor
 | `pack:TXTR:<asset id>` | Retro Studios' RFRM pack (Metroid Prime Remastered): the member by its 16-byte asset ID, 32 hexadecimal digits. |
 | `gpu-lzss` | The LZSS of 4-byte units a `TXTR`'s `GPU ` section of one chunk is packed with: its first 32 bits say how (3, this LZSS), then one flag byte for eight items, top bit first, a set flag a two-byte back reference (units less one in the first byte's top four bits, distance in units in the low twelve), a clear one a 4-byte unit as it is; the stream runs to the section's end. |
 | `gpu-lzss:<share>,<share>,…` | A `GPU ` section of several chunks laid end to end, each its kind (3) then its LZSS stream, which does not mark its own end: a chunk ends where it has unpacked its share, and the next chunk's kind follows. Every chunk's share is given, in order: 1 to 16 whole numbers of bytes, each a multiple of 4 and at least 4, at most 256 MB in all (the TXTR's `HEAD` does not state them: the first share is the GPU's padded layout of the smaller levels). A chunk refers back only into its own bytes. Metroid Prime Remastered's Joy-Con picture: `["pack:TXTR:39f68c7b9c755643978ee4ba770b3e9b", "gpu-lzss:351744,1048576", "offset:351744", "blocklinear:16"]`. |
+| `oodle-kraken:<size>` | Oodle Kraken, decompressed to exactly *size* bytes (0 to 268435456), the size its container records (Kraken data does not say it). The RyuLinguine core decodes it with its own decoder, written from a specification; data left over, or any part of the format it does not know, is refused. Where a TRPAK holds the data, `trpak` decompresses it itself: this step is for Kraken data in a container no step reads. |
+| `trpfs:<file>` | Game Freak's file system (Pokémon Scarlet and Violet's `romfs/arc/data.trpfs`): the TRPAK pack that holds *file*, found through the index beside it (`data.trpfd` for `data.trpfs`). *file* is the file's path as the game names it (`appli/…/x.bntx`), or its hash, 16 hexadecimal digits: FNV-1a 64 of the path's UTF-8 with Game Freak's offset basis, `0xCBF29CE484222645` (not the standard `…2325`), and the standard prime; the TRPFS knows a pack by the same hash of its name in the index (`arc/….trpak`). Only the index, the TRPFS's table and the one pack are read, however large the file. First in a chain only. |
+| `trpak:<file>` | A file in a TRPAK pack, by its path or hash as for `trpfs`, unpacked: stored as it is (kind 255), or Oodle Kraken (kind 3) to the size the pack gives. Another kind is refused. |
 
 ### An entry
 

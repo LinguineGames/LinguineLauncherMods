@@ -122,6 +122,10 @@ def chain_step(step, where):
             raise Refused(f"{where}: gpu-lzss's shares are 1 to 16 whole numbers of bytes, each a multiple of 4 and at least 4, "
                           f"at most {MOST_UNPACKED} in all")
         return name, argument
+    if name == "oodle-kraken" and whole_text(argument, 0, MOST_UNPACKED):
+        return name, argument
+    if name in ("trpfs", "trpak") and argument is not None:
+        return name, argument
     raise Refused(f"{where}: {step!r} is not a chain step of the type")
 
 
@@ -141,10 +145,13 @@ ENDS = ("bntx", "layer", "blocklinear")
 
 
 def check_chain(chain, where):
-    """The source chain: containers, then a texture: bntx:<name or index> (and layer:<n>), or blocklinear:<n>."""
+    """The source chain: containers (trpfs only first), then a texture: bntx:<name or index> (and layer:<n>), or blocklinear:<n>."""
     if not isinstance(chain, list) or len(chain) > MOST_CHAIN:
         raise Refused(f"{where}: the chain is a list of at most {MOST_CHAIN} steps, each a string")
     kinds = [chain_step(step, where)[0] for step in chain]
+    for step, kind in zip(chain[1:], kinds[1:]):
+        if kind == "trpfs":
+            raise Refused(f"{where}: {step!r} reads a romfs file's own TRPFS, and comes only first")
     end = len(kinds)
     if end and kinds[-1] == "layer":
         end -= 1
