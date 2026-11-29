@@ -94,4 +94,5 @@ exchanged in `External.bfotf`, written back as a romfs file; together with a **t
 and the Basic Controls pictures, the two switched on and off together, so no button ever has two names. Like every
 recipe here, the glyph-swap recipe holds only instructions (which glyphs, where in the game file): it **never stores
 the font** or any byte of it; the font is read from the player's own game when the mod is built. Such a format is the
-core's to define (another RyuLinguine format, as Kirby's archive edits are) and enters `spec/known.json` when it does.
+core's to define (a new part or step of the type `ryulinguine.mod`, as Kirby's archive edits are its archive part)
+and enters `types/ryulinguine.mod/README.md` and `spec/known.json` (a new type version) when it does.
