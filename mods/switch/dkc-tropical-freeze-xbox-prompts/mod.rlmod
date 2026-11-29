@@ -30,63 +30,63 @@
           "joycon_r": { "hash": "C8F05B86B2902BCE", "format": "Astc5x5Unorm", "width": 508, "height": 256, "shows": "the sideways right Joy-Con picture of the Joy-Con (R) controls page, letters turned with it", "source": {"file": "romfs/UI/UIPak.pak", "chain": ["offset:3978477", "zlib", "blocklinear:8"], "confirmed": true} }
         },
         "entries": [
-          { "group": "A/B, light buttons", "name": "the A button (light) shown as B", "texture": "a_light", "replace_with": "b_light" },
-          { "group": "A/B, light buttons", "name": "the B button (light) shown as A", "texture": "b_light", "replace_with": "a_light" },
-          { "group": "X/Y, light buttons", "name": "the X button (light) shown as Y", "texture": "x_light", "replace_with": "y_light" },
-          { "group": "X/Y, light buttons", "name": "the Y button (light) shown as X", "texture": "y_light", "replace_with": "x_light" },
+          { "group": "every button picture", "name": "the A button (light) shown as B", "texture": "a_light", "replace_with": "b_light" },
+          { "group": "every button picture", "name": "the B button (light) shown as A", "texture": "b_light", "replace_with": "a_light" },
+          { "group": "every button picture", "name": "the X button (light) shown as Y", "texture": "x_light", "replace_with": "y_light" },
+          { "group": "every button picture", "name": "the Y button (light) shown as X", "texture": "y_light", "replace_with": "x_light" },
 
-          { "group": "A/B, thick-ring buttons", "name": "the A button (thick ring) shown as B", "texture": "a_dark",
+          { "group": "every button picture", "name": "the A button (thick ring) shown as B", "texture": "a_dark",
             "draw": [ { "letter": { "channel": [0, 1, 2], "rect": [12, 10, 40, 42], "mask": "holes" }, "from": { "texture": "b_dark", "rect": [3, 3, 38, 38], "mask": "holes", "min_part": 4 } } ] },
-          { "group": "A/B, thick-ring buttons", "name": "the B button (thick ring, 44x44) shown as A", "texture": "b_dark",
+          { "group": "every button picture", "name": "the B button (thick ring, 44x44) shown as A", "texture": "b_dark",
             "draw": [ { "letter": { "channel": [0, 1, 2], "rect": [3, 3, 38, 38], "mask": "holes" }, "from": { "texture": "a_dark", "rect": [12, 10, 40, 42], "mask": "holes", "min_part": 4 }, "clear": 2 } ] },
-          { "group": "X/Y, thick-ring buttons", "name": "the X button (thick ring) shown as Y", "texture": "x_dark", "replace_with": "y_dark" },
-          { "group": "X/Y, thick-ring buttons", "name": "the Y button (thick ring) shown as X", "texture": "y_dark", "replace_with": "x_dark" },
+          { "group": "every button picture", "name": "the X button (thick ring) shown as Y", "texture": "x_dark", "replace_with": "y_dark" },
+          { "group": "every button picture", "name": "the Y button (thick ring) shown as X", "texture": "y_dark", "replace_with": "x_dark" },
 
-          { "group": "A/B, grey buttons", "name": "the A button (grey) shown as B", "texture": "a_grey", "replace_with": "b_grey" },
-          { "group": "A/B, grey buttons", "name": "the B button (grey) shown as A", "texture": "b_grey", "replace_with": "a_grey" },
-          { "group": "X/Y, grey buttons", "name": "the X button (grey) shown as Y", "texture": "x_grey", "replace_with": "y_grey" },
-          { "group": "X/Y, grey buttons", "name": "the Y button (grey) shown as X", "texture": "y_grey", "replace_with": "x_grey" },
+          { "group": "every button picture", "name": "the A button (grey) shown as B", "texture": "a_grey", "replace_with": "b_grey" },
+          { "group": "every button picture", "name": "the B button (grey) shown as A", "texture": "b_grey", "replace_with": "a_grey" },
+          { "group": "every button picture", "name": "the X button (grey) shown as Y", "texture": "x_grey", "replace_with": "y_grey" },
+          { "group": "every button picture", "name": "the Y button (grey) shown as X", "texture": "y_grey", "replace_with": "x_grey" },
 
-          { "group": "star sign (Y) / (X)", "name": "the star sign's (Y) / (X) shown as (X) / (Y)", "texture": "sign_yx",
+          { "group": "every button picture", "name": "the star sign's (Y) / (X) shown as (X) / (Y)", "texture": "sign_yx",
             "draw": [
               { "letter": { "channel": [0, 1, 2], "rect": [4, 42, 46, 48], "mask": "holes" }, "from": { "rect": [78, 42, 46, 48], "mask": "holes" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [78, 42, 46, 48], "mask": "holes" }, "from": { "rect": [4, 42, 46, 48], "mask": "holes" }, "height": "donor" }
             ] },
-          { "group": "star sign (Y) / (X), grey", "name": "the grey star sign's (Y) / (X) shown as (X) / (Y)", "texture": "sign_yx_grey",
+          { "group": "every button picture", "name": "the grey star sign's (Y) / (X) shown as (X) / (Y)", "texture": "sign_yx_grey",
             "draw": [
               { "letter": { "channel": [0, 1, 2], "rect": [4, 42, 46, 48], "mask": "holes" }, "from": { "rect": [78, 42, 46, 48], "mask": "holes" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [78, 42, 46, 48], "mask": "holes" }, "from": { "rect": [4, 42, 46, 48], "mask": "holes" }, "height": "donor" }
             ] },
 
-          { "group": "Pro Controller picture", "name": "the Pro Controller picture's letters exchanged (A with B, X with Y)", "texture": "pro",
+          { "group": "every button picture", "name": "the Pro Controller picture's letters exchanged (A with B, X with Y)", "texture": "pro",
             "draw": [
               { "letter": { "channel": [0, 1, 2], "rect": [353, 201, 16, 16], "mask": "bright" }, "from": { "rect": [322, 174, 16, 16], "mask": "bright" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [322, 174, 16, 16], "mask": "bright" }, "from": { "rect": [353, 201, 16, 16], "mask": "bright" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [322, 229, 16, 16], "mask": "bright" }, "from": { "rect": [291, 201, 16, 16], "mask": "bright" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [291, 201, 16, 16], "mask": "bright" }, "from": { "rect": [322, 229, 16, 16], "mask": "bright" }, "height": "donor" }
             ] },
-          { "group": "Pro Controller picture, small", "name": "the small Pro Controller picture's letters exchanged", "texture": "pro_small",
+          { "group": "every button picture", "name": "the small Pro Controller picture's letters exchanged", "texture": "pro_small",
             "draw": [
               { "letter": { "channel": [0, 1, 2], "rect": [151, 85, 7, 7], "mask": "bright" }, "from": { "rect": [140, 75, 7, 7], "mask": "bright" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [140, 75, 7, 7], "mask": "bright" }, "from": { "rect": [151, 85, 7, 7], "mask": "bright" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [140, 95, 7, 7], "mask": "bright" }, "from": { "rect": [129, 85, 7, 7], "mask": "bright" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [129, 85, 7, 7], "mask": "bright" }, "from": { "rect": [140, 95, 7, 7], "mask": "bright" }, "height": "donor" }
             ] },
-          { "group": "handheld picture", "name": "the handheld picture's letters exchanged", "texture": "handheld",
+          { "group": "every button picture", "name": "the handheld picture's letters exchanged", "texture": "handheld",
             "draw": [
               { "letter": { "channel": [0, 1, 2], "rect": [586, 198, 11, 12], "mask": "bright" }, "from": { "rect": [566, 178, 11, 11], "mask": "bright" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [566, 178, 11, 11], "mask": "bright" }, "from": { "rect": [586, 198, 11, 12], "mask": "bright" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [566, 215, 11, 11], "mask": "bright" }, "from": { "rect": [546, 198, 11, 11], "mask": "bright" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [546, 198, 11, 11], "mask": "bright" }, "from": { "rect": [566, 215, 11, 11], "mask": "bright" }, "height": "donor" }
             ] },
-          { "group": "Joy-Con picture", "name": "the two Joy-Con picture's letters exchanged", "texture": "joycons",
+          { "group": "every button picture", "name": "the two Joy-Con picture's letters exchanged", "texture": "joycons",
             "draw": [
               { "letter": { "channel": [0, 1, 2], "rect": [297, 292, 11, 11], "mask": "bright" }, "from": { "rect": [279, 275, 11, 11], "mask": "bright" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [279, 275, 11, 11], "mask": "bright" }, "from": { "rect": [297, 292, 11, 11], "mask": "bright" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [279, 309, 11, 11], "mask": "bright" }, "from": { "rect": [261, 292, 11, 11], "mask": "bright" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [261, 292, 11, 11], "mask": "bright" }, "from": { "rect": [279, 309, 11, 11], "mask": "bright" }, "height": "donor" }
             ] },
-          { "group": "right Joy-Con picture", "name": "the sideways right Joy-Con picture's letters exchanged", "texture": "joycon_r",
+          { "group": "every button picture", "name": "the sideways right Joy-Con picture's letters exchanged", "texture": "joycon_r",
             "draw": [
               { "letter": { "channel": [0, 1, 2], "rect": [400, 106, 17, 14], "mask": "bright" }, "from": { "rect": [375, 131, 18, 14], "mask": "bright" }, "height": "donor" },
               { "letter": { "channel": [0, 1, 2], "rect": [375, 131, 18, 14], "mask": "bright" }, "from": { "rect": [400, 106, 17, 14], "mask": "bright" }, "height": "donor" },

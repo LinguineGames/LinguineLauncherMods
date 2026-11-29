@@ -57,13 +57,28 @@ ASTC is drawn in through ARM's astcenc (the tool's `textures.py`); only the bloc
 
 ## What it does not cover
 
-- **A and B in the grey sign style** were never loaded (only grey X and Y, from the Y / X sign). The group is
-  left out until someone records them; the grey X/Y group is built, since the sign that shows them carries no A
-  or B. A sign of another pair (a "B / A" jump sign, say) would be its own texture, not recorded here.
+- **A and B in the grey style** were never loaded (only the grey X and Y). Until someone records them, **the
+  whole mod is left out** (see "Groups" below). A sign of another pair (a "B / A" jump sign, say) would be its own
+  texture, not recorded here.
 - Later tutorial signs and shops (Funky's Flights could not be reached: the path past 1-1 opens only once it is
   cleared) were not recorded; any face-button texture there shows its own letter. Record, add, build again.
 - The single Joy-Con pictures shown small (`84031D2F`, `E860A33D`, `F59192E5` and others, 64x128 and 128x64) have
   button blobs too small to hold letters: left alone. Sideways Joy-Con prompts use direction dots, not letters.
+
+## Groups
+
+Every entry is one group, `every button picture`, so the mod builds whole or not at all; while the grey A and B
+have no hash it builds nothing, and the mod is hidden in the launcher until they are recorded.
+
+Why one group (seen live on 1.0.0, 2026-11-29): the grey discs are not only the star signs' style. The level's
+speech bubbles are typeset from them (1-1's first underwater bubble: stick + (X) / (Y), the grey X and Y, which
+the core replaced there), so a bubble of the jump or swim boost would show the grey A and B. The pause menu keeps
+the level in view beside it, with its (A) BACK (B) SELECT, so a grey (B) left alone in a bubble and the light (B)
+drawn as A would sit on one screen. That joins the grey A/B to the light and thick-ring A/B. The controller
+pictures exchange A with B too, on the same controls pages as those prompts, so they join; each picture is one
+entry that also exchanges X with Y, so the light X/Y (on the same pages, and on Controller Select beside the small
+picture) joins, and with it the thick-ring X/Y (the dark pop-ups open over those pages), the grey X/Y and the star
+signs (the bubbles and signs share the level). A texture has one entry, so a picture cannot be split.
 
 ## Tried live (2026-11-14)
 
