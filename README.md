@@ -40,8 +40,8 @@ replacement, its archive part as files laid over the game.
 | Mod | Game | Thumbnail |
 |---|---|---|
 | [switch/pokemon-sv-xbox-prompts](mods/switch/pokemon-sv-xbox-prompts/README.md) | Pokémon Violet and Pokémon Scarlet (Scarlet's section extends Violet's) | not yet |
-| [switch/dkc-tropical-freeze-xbox-prompts](mods/switch/dkc-tropical-freeze-xbox-prompts/README.md) | Donkey Kong Country: Tropical Freeze | not yet |
-| [switch/sm3dw-bowsers-fury-xbox-prompts](mods/switch/sm3dw-bowsers-fury-xbox-prompts/README.md) | Super Mario 3D World + Bowser's Fury | not yet |
+| [switch/dkc-tropical-freeze-xbox-prompts](mods/switch/dkc-tropical-freeze-xbox-prompts/README.md) | Donkey Kong Country: Tropical Freeze | yes |
+| [switch/sm3dw-bowsers-fury-xbox-prompts](mods/switch/sm3dw-bowsers-fury-xbox-prompts/README.md) | Super Mario 3D World + Bowser's Fury | yes |
 | [switch/nsmbu-deluxe-xbox-prompts](mods/switch/nsmbu-deluxe-xbox-prompts/README.md) | New Super Mario Bros. U Deluxe | yes |
 | [switch/smo-xbox-prompts](mods/switch/smo-xbox-prompts/README.md) | Super Mario Odyssey | yes |
 | [switch/mk8-deluxe-xbox-prompts](mods/switch/mk8-deluxe-xbox-prompts/README.md) | Mario Kart 8 Deluxe | yes |
