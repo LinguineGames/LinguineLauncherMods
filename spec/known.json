@@ -4,18 +4,19 @@
     "switch": { "name": "Nintendo Switch", "game_id": "^[0-9A-F]{16}$" }
   },
   "core_families": {
-    "ryulinguine": { "name": "RyuLinguine", "formats": ["ryulinguine.texture-recipe"] }
+    "ryulinguine": { "name": "RyuLinguine", "types": ["ryulinguine.mod"] }
   },
-  "formats": {
-    "ryulinguine.texture-recipe": {
+  "types": {
+    "ryulinguine.mod": {
       "core_family": "ryulinguine",
       "versions": [1],
       "kinds": {
-        "textures": { "affects_play": false }
+        "textures": { "affects_play": false },
+        "files": { "affects_play": true }
       },
-      "files": "^[a-z0-9][a-z0-9-]*\\.json$",
-      "check": "tools/xbox-prompts/check_recipe.py",
-      "specification": "formats/ryulinguine.texture-recipe/README.md"
+      "extension": "rlmod",
+      "check": "tools/xbox-prompts/check_mod.py",
+      "specification": "types/ryulinguine.mod/README.md"
     }
   }
 }

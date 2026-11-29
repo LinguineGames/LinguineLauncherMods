@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/LinguineGames/LinguineLauncherMods/main/spec/mod.schema.json",
   "title": "mod.json, spec version 1",
-  "description": "The mod metadata spec, version 1 (spec/README.md, \"mod.json, field by field\"). tools/check validates every mod.json against this file; each system's game id pattern, the formats, their versions and kinds come from spec/known.json.",
+  "description": "The mod metadata spec, version 1 (spec/README.md, \"mod.json, field by field\"). tools/check validates every mod.json against this file; each system's game id pattern, the types, their versions, kinds and mod file extensions come from spec/known.json.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["spec", "name", "description", "games", "format", "kinds", "revision"],
+  "required": ["spec", "name", "description", "games", "types", "kinds", "revision"],
   "properties": {
     "spec": { "description": "The version of this spec the file is written to.", "const": 1 },
     "name": { "description": "The mod's name as people see it. Data, not translated.", "type": "string", "minLength": 1, "maxLength": 60 },
@@ -28,18 +28,21 @@
         }
       }
     },
-    "format": {
-      "description": "The core's format the recipe is written in.",
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["id", "version"],
-      "properties": {
-        "id": { "description": "The format's id, namespaced by its core family; one spec/known.json lists.", "type": "string", "minLength": 1 },
-        "version": { "description": "The format's version; one spec/known.json lists for the format.", "type": "integer", "minimum": 1 }
+    "types": {
+      "description": "The types of mod that can build it, in the order a launcher prefers them. A core that builds any of them, at its version, builds this mod. Unique by id.",
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version"],
+        "properties": {
+          "id": { "description": "The type's id, namespaced by the core family that defines it (ryulinguine.mod); one spec/known.json lists.", "type": "string", "minLength": 1 },
+          "version": { "description": "The type's version the mod file is written to; one spec/known.json lists for the type.", "type": "integer", "minimum": 1 }
+        }
       }
     },
     "kinds": {
-      "description": "The kinds of mod it holds, by the ids the format's core declares; among the format's kinds in spec/known.json.",
+      "description": "The kinds of mod it holds, by the ids its types' core declares; among its types' kinds in spec/known.json.",
       "type": "array", "minItems": 1,
       "items": { "type": "string", "minLength": 1 }
     },
