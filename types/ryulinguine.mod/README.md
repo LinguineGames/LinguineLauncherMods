@@ -83,6 +83,9 @@ Nothing else; an unknown key is refused.
 | `archive_edit` | object | no | The archive part (below). |
 | `extends` | string | no | The `title_id` of another section of the same file, laid under this one. |
 
+`title_id` is given by every section itself; `game`, `mod` and `recorded_on` are required of a section with what it
+extends laid under it, so a section that extends may leave out what it shares (as the core reads it).
+
 Nothing else; an unknown key is refused. **`extends`**: for a game whose textures and files are another's (twin
 releases such as Scarlet and Violet), the section names the other's title id and gives only what differs: `game`,
 `title_id`, `mod`, `recorded_on`. The section it names (with what that one extends, at most 32 deep, never coming back
@@ -95,7 +98,7 @@ After `extends`, a section has at least one part. A part present is checked whol
 ### Limits
 
 At most **1 MB** (1,048,576 bytes); UTF-8 with no byte order mark; JSON with no comments and no trailing commas,
-**nesting at most 16 deep** (each object and array a level; the deepest of today's files is 10); strings at most **4096 characters**; numbers whole as
+**nesting at most 24 deep** (each object and array a level; the deepest of today's files is 10); strings at most **4096 characters**; numbers whole as
 written (`1`, never `1.0` or `1e0`); **every object refuses a key given twice**. A file that breaks any rule here or
 below is refused whole, *the mod file is not valid*.
 
@@ -150,7 +153,7 @@ Each step is a string, `<kind>` or `<kind>:<argument>`; an argument is 1 to 512 
 ```
 chain      = container* texture
 container  = "yaz0" | "zstd" | "zstd:" dictionary | "sarc:" member | "bffnt:bntx"
-           | "zlib" | "offset:" number | "pack:TXTR:" asset-id | "gpu-lzss" [ ":" number { "," number } ]
+           | "zlib" | "offset:" number | "pack:TXTR:" asset-id | "gpu-lzss" [ ":" share { "," share } ]
 texture    = "bntx:" name-or-index [ "layer:" number ] | "blocklinear:" gobs
 dictionary = "romfs/" path { "|" ( "yaz0" | "zstd" | "sarc:" member | "offset:" number ) }
 ```
@@ -170,7 +173,8 @@ refused. A step a core does not build yet leaves its groups out ("update the cor
 | `offset:<n>` | The bytes from byte *n* on (*n* at most 2147483647). After `zlib`: the texture's first byte in what the streams inflate to. **Before `zlib`**: the streams start at byte *n* of the file, inflated forward from there: one zlib stream inside a container no step reads, as in Donkey Kong Country: Tropical Freeze's packs (`["offset:6038307", "zlib", "blocklinear:2"]` on `romfs/UI/UIPak.pak`). |
 | `blocklinear:<gobs>` | The texture itself, in the texture's format and size, block-linear with a block height of *gobs* GOBs (1, 2, 4, 8, 16 or 32), for an engine with no named containers. |
 | `pack:TXTR:<asset id>` | Retro Studios' RFRM pack (Metroid Prime Remastered): the member by its 16-byte asset ID, 32 hexadecimal digits. |
-| `gpu-lzss`, `gpu-lzss:<size>,<size>,…` | The LZSS of 4-byte units a `TXTR`'s `GPU ` section is packed with. The section is one or more chunks, each a 4-byte kind (3, this LZSS) then its LZSS stream, which does not mark its own end: a chunk ends where it has unpacked its share. With no argument, the shares are what the TXTR states; with one, each chunk's unpacked size in bytes, in order (whole numbers, 1 or more, at most 32 of them), for a TXTR that does not state them. Metroid Prime Remastered's Joy-Con picture is two chunks (351,744 bytes, the smaller levels, then 1,048,576, level 0): the exact chain for it is the core's to confirm, and the mod's README says where it stands. |
+| `gpu-lzss` | The LZSS of 4-byte units a `TXTR`'s `GPU ` section of one chunk is packed with: its first 32 bits say how (3, this LZSS), then one flag byte for eight items, top bit first, a set flag a two-byte back reference (units less one in the first byte's top four bits, distance in units in the low twelve), a clear one a 4-byte unit as it is; the stream runs to the section's end. |
+| `gpu-lzss:<share>,<share>,…` | A `GPU ` section of several chunks laid end to end, each its kind (3) then its LZSS stream, which does not mark its own end: a chunk ends where it has unpacked its share, and the next chunk's kind follows. Every chunk's share is given, in order: 1 to 16 whole numbers of bytes, each a multiple of 4 and at least 4, at most 256 MB in all (the TXTR's `HEAD` does not state them: the first share is the GPU's padded layout of the smaller levels). A chunk refers back only into its own bytes. Metroid Prime Remastered's Joy-Con picture: `["pack:TXTR:39f68c7b9c755643978ee4ba770b3e9b", "gpu-lzss:351744,1048576", "offset:351744", "blocklinear:16"]`. |
 
 ### An entry
 

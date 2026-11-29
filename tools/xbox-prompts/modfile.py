@@ -17,7 +17,7 @@ TYPE = "ryulinguine.mod"
 VERSIONS = (1,)
 
 MOST_BYTES = 1024 * 1024
-MOST_DEPTH = 16
+MOST_DEPTH = 24
 MOST_TEXT = 4096
 MOST_GAMES = 32
 MOST_EXTENDS = 32
@@ -83,7 +83,7 @@ def _long_text(value, where="the file"):
 
 def parse(data, where="the mod file"):
     """The file's JSON from its bytes, with the file's limits: at most 1 MB, UTF-8 with no byte order mark, no key
-    given twice, whole numbers as written, nesting at most 16 deep, strings at most 4096 characters."""
+    given twice, whole numbers as written, nesting at most 24 deep, strings at most 4096 characters."""
     if len(data) > MOST_BYTES:
         raise ModFileError(NOT_VALID, f"{where} is {len(data)} bytes, at most {MOST_BYTES} (1 MB)")
     if data.startswith(b"\xef\xbb\xbf"):
@@ -148,8 +148,9 @@ def sections_of(value, where="the mod file"):
     for i, section in enumerate(games):
         at = f"{where}: games[{i}]"
         _keys(at, section, SECTION_KEYS)
-        for key in ("game", "title_id", "mod", "recorded_on"):
-            _text(at, section, key)
+        _text(at, section, "title_id")
+        for key in ("game", "mod", "recorded_on"):
+            _text(at, section, key, required=False)
         if not HEX16.match(section["title_id"]):
             raise ModFileError(NOT_VALID, f"{at}: title_id \"{section['title_id']}\" is not 16 hexadecimal digits")
         title = section["title_id"].upper()
@@ -182,6 +183,8 @@ def sections_of(value, where="the mod file"):
         section = resolved(i, ())
         section.pop("extends", None)
         section["title_id"] = section["title_id"].upper()
+        for key in ("game", "mod", "recorded_on"):
+            _text(f"{where}: games[{i}], with what it extends", section, key)
         if not any(part in section for part in PARTS):
             raise ModFileError(NOT_VALID, f"{where}: games[{i}] ({section['game']}) has no part: texture_recipe, archive_edit or both")
         out.append(section)
