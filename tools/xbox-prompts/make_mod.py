@@ -1,12 +1,14 @@
-"""Makes an "Xbox button prompts" texture mod for a Switch game from a recipe and the person's own recording.
+"""Makes an "Xbox button prompts" texture mod for a Switch game from a mod file's texture part and the person's own
+recording.
 
-    py -3.12 -I make_mod.py --recipe ../../mods/switch/<mod id>/recipe.json --recording <folder> --out <mods folder> [--preview <folder>]
-    py -3.12 -I make_mod.py --recipe ../../mods/switch/<mod id>/recipe.json --recording <folder> --out <mods folder> --verify
+    py -3.12 -I make_mod.py --mod ../../mods/switch/<mod id>/mod.rlmod [--game <title id>] --recording <folder> --out <mods folder> [--preview <folder>]
+    py -3.12 -I make_mod.py --mod ../../mods/switch/<mod id>/mod.rlmod [--game <title id>] --recording <folder> --out <mods folder> --verify
 
-Writes `<out>/<title id>/<mod>/textures/catalog.json` and the replacement files beside it, in RyuLinguine's
-texture-replacement format (documented with the core, under "Mods"). The recipe holds only numbers
-(hashes, sizes, formats, rectangles) and instructions; every pixel written comes from the recording, which the
-person makes by playing their own game with RYU_TEXTURE_RECORD set. See README.md.
+Writes the built mod, `<out>/<title id>/<mod>/textures/catalog.json` and the replacement files beside it, in
+RyuLinguine's texture-replacement format (documented with the core, under "Mods"). The mod file (type
+ryulinguine.mod, types/ryulinguine.mod/README.md) holds only numbers (hashes, sizes, formats, rectangles) and
+instructions; every pixel written comes from the recording, which the person makes by playing their own game with
+RYU_TEXTURE_RECORD set. --game names the game's section; it may be left out when the mod file has one. See README.md.
 """
 import argparse
 import json
@@ -21,6 +23,7 @@ import numpy as np  # noqa: E402
 from PIL import Image  # noqa: E402
 from scipy import ndimage  # noqa: E402
 
+import modfile  # noqa: E402
 import textures as tx  # noqa: E402
 
 # The engine exchanges areas itself only in these formats (TextureReplacement.CanSwap).
@@ -33,22 +36,27 @@ class Problem(Exception):
 
 # --- recipes -------------------------------------------------------------------------------------------------
 
-def read_recipe(path, seen=()):
-    """A recipe's JSON, with the recipe it extends (if any) laid under it: a game whose textures are another's
-    (a twin release) names that recipe in "extends" and gives only what differs (its game, title ID, mod name,
-    what it was recorded on); every key it gives replaces the base's."""
-    path = os.path.abspath(path)
-    if path in seen:
-        raise SystemExit(f"{path}: the recipe extends itself")
-    with open(path, encoding="utf-8") as f:
-        recipe = json.load(f)
-    base = recipe.pop("extends", None)
-    if base is None:
-        return recipe
-    return {**read_recipe(os.path.join(os.path.dirname(path), base), seen + (path,)), **recipe}
+def load_mod(path, game=None):
+    """One game's texture part of a mod file (modfile.py), checked as the tool reads it, as one recipe (game,
+    title_id, mod, recorded_on, textures, entries); and the names of the groups the section's archive part uses too,
+    which this tool leaves out (a group is built whole, across both parts: tools/kirby-xbox-prompts or the core
+    builds a group with archive edits)."""
+    try:
+        section = modfile.section_for(modfile.read(path), game, path)
+    except modfile.ModFileError as error:
+        raise SystemExit(str(error))
+    recipe = modfile.texture_recipe(section)
+    where = f"{path}: {section['game']} ({section['title_id']})"
+    if recipe is None:
+        raise SystemExit(f"{where} has no texture part (texture_recipe): nothing for this tool to build")
+    check_recipe(recipe, where)
+    archive = section.get("archive_edit") or {}
+    edits = archive.get("edits") if isinstance(archive.get("edits"), list) else []
+    archive_groups = {e.get("group", f"#edit-{i}") for i, e in enumerate(edits) if isinstance(e, dict)}
+    return recipe, archive_groups
 
 
-# The keys each object of a recipe may hold (formats/ryulinguine.texture-recipe/README.md); any other is a typing slip, refused.
+# The keys each object of a texture part may hold (types/ryulinguine.mod/README.md); any other is a typing slip, refused.
 RECIPE_KEYS = {"game", "title_id", "mod", "recorded_on", "textures", "entries"}
 TEXTURE_KEYS = {"hash", "format", "width", "height", "shows", "source", "unrecorded_ok"}
 ENTRY_KEYS = {"group", "name", "texture", "replace_with", "draw", "move_blocks", "swaps", "unpaired_ok", "levels_ok"}
@@ -88,12 +96,15 @@ def check_channels(where, spec, ref, name):
         raise SystemExit(f"{where}: channel {spec} is not one of \"{name}\"'s {have} ({ref['format']})")
 
 
-def load_recipe(path):
-    recipe = read_recipe(path)
+def check_recipe(recipe, path):
+    """A texture part (with its game's game, title_id, mod and recorded_on) checked as the tool reads it; path says
+    where, in each refusal."""
     unknown_keys(f"{path}: the recipe", recipe, RECIPE_KEYS)
     for key in ("game", "title_id", "mod", "recorded_on", "textures", "entries"):
         if key not in recipe:
             raise SystemExit(f"{path}: the recipe has no \"{key}\"")
+    if not isinstance(recipe["textures"], dict) or not isinstance(recipe["entries"], list):
+        raise SystemExit(f"{path}: textures is an object and entries a list")
     textures = recipe["textures"]
     for name, ref in textures.items():
         unknown_keys(f"{path}: texture \"{name}\"", ref, TEXTURE_KEYS)
@@ -393,13 +404,19 @@ def why_not(error):
     return f"unexpected {type(error).__name__}: {error}"
 
 
-def build(recipe, recording, problems, unpaired=False):
+def build(recipe, recording, problems, unpaired=False, archive_groups=()):
     """Every entry that can be built, by group; the groups left out, with why.
 
     With unpaired, a group whose only gap is a texture no recording has held ("hash": null) is built without
-    the entries that need it: the half that is known, for a partner the game may never draw. Off by default."""
+    the entries that need it: the half that is known, for a partner the game may never draw. Off by default.
+    A group the mod file's archive part uses too is left out: it is built whole, with its archive edits, or not
+    at all, and this tool builds no archive edits."""
     built, left = [], []
     for group, entries in groups(recipe).items():
+        if group in archive_groups:
+            left.append((group, "the archive part has edits of this group too, which this tool does not build "
+                                "(the core, or the game's own makers' tool, builds the group whole)"))
+            continue
         names = sorted({n for e in entries for n in textures_of(recipe, e)})
         unknown = [n for n in names if not recipe["textures"][n].get("hash")]
         missing = [n for n in names if n not in unknown and recording.find(recipe["textures"][n]) is None
@@ -489,7 +506,7 @@ def preview(recipe, built, folder):
 
 # --- verifying -----------------------------------------------------------------------------------------------
 
-def verify(recipe, recording, out):
+def verify(recipe, recording, out, archive_groups=()):
     """Checks a built mod against the recording and the recipe; True when every check holds."""
     failures = []
     folder = os.path.join(mod_folder(recipe, out), "textures")
@@ -500,9 +517,9 @@ def verify(recipe, recording, out):
     with open(path, encoding="utf-8") as f:
         catalog = json.load(f)
     # A catalog may hold the unpaired halves (--include-unpaired) or not; it must hold every complete group.
-    built, _ = build(recipe, recording, [], unpaired=True)
+    built, _ = build(recipe, recording, [], unpaired=True, archive_groups=archive_groups)
     expected = {row["hash"]: (entry, row, new, old) for entry, row, new, old in built}
-    paired, left = build(recipe, recording, [])
+    paired, left = build(recipe, recording, [], archive_groups=archive_groups)
     required = {row["hash"] for _, row, _, _ in paired}
     unpaired_in = sorted(row["name"] for _, row, _, _ in built if row["hash"] not in required
                          and any(r["hash"] == row["hash"] for r in catalog.get("entries", [])))
@@ -579,7 +596,8 @@ def verify(recipe, recording, out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--recipe", required=True, help="../../mods/switch/<mod id>/recipe.json")
+    parser.add_argument("--mod", required=True, help="../../mods/switch/<mod id>/mod.rlmod")
+    parser.add_argument("--game", help="the title id of the game's section (may be left out when the mod file has one)")
     parser.add_argument("--recording", required=True, help="the folder RYU_TEXTURE_RECORD wrote")
     parser.add_argument("--out", required=True, help="the mods folder: the mod goes in <out>/<title id>/<mod>/")
     parser.add_argument("--verify", action="store_true", help="check a built mod instead of building")
@@ -589,13 +607,13 @@ def main():
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    recipe = load_recipe(args.recipe)
+    recipe, archive_groups = load_mod(args.mod, args.game)
     recording = tx.Recording(args.recording)
     if args.verify:
-        sys.exit(0 if verify(recipe, recording, args.out) else 1)
+        sys.exit(0 if verify(recipe, recording, args.out, archive_groups) else 1)
 
     problems = []
-    built, left = build(recipe, recording, problems, unpaired=args.include_unpaired)
+    built, left = build(recipe, recording, problems, unpaired=args.include_unpaired, archive_groups=archive_groups)
     if not built:
         for group, why in left:
             print(f"{gap(why)}: {group}: {why}")
@@ -610,7 +628,7 @@ def main():
     for group, why in left:
         print(f"{gap(why)}: {group}: {why}")
     print(f"Wrote {folder}")
-    ok = verify(recipe, recording, args.out)
+    ok = verify(recipe, recording, args.out, archive_groups)
     sys.exit(0 if ok and not problems else 1)
 
 

@@ -1,6 +1,6 @@
 # Luigi's Mansion 3: Xbox prompts
 
-Recipe: [recipe.json](recipe.json). Title `0100DCA0064A6000`. Recorded on **1.4.0**: the base game
+Mod file: [mod.rlmod](mod.rlmod) (a texture part). Title `0100DCA0064A6000`. Recorded on **1.4.0**: the base game
 with the v327680 update laid over it (the launcher found the update beside the game; the core logged
 `Loading update NCA from '...[v327680]...'` and `Luigi's Mansion 3 v1.4.0`), with both Multiplayer Packs. English,
 RyuLinguine 1.0.0+7060ec539 (the `feature/texture-hash-padding` build), 2026-11-28.
@@ -36,7 +36,7 @@ their own (64x64 ASTC, 7 levels).
 
 None of them needs the padding fix (BC3 and ASTC rows are never padded).
 
-From the game file, never recorded (the recipe holds them, and builds them once a recording does):
+From the game file, never recorded (the mod file holds them, and builds them once a recording does):
 
 - the flat B (`2DE2D693FD6606DB`) and flat Y (`8FA8541D86BCE5CF`), beside the flat A and X;
 - a second raised X (`F4287730ADEE31CE`) and its raised Y (`AD4CB2215CCBC0F7`);
@@ -82,13 +82,15 @@ In the game, mod off then on (shots in the session scratchpad):
 
 The romfs is not SARC/BNTX: Next Level Games' engine keeps each scene as `<name>.data` (zlib streams laid end to end,
 an index in `<name>.dict`) with a `.patch` from the update beside it. The icons are in `romfs/global.data`: inflated,
-their bytes sit raw, block-linear with a block height of 2 GOBs, at the offsets in the recipe (`zlib`, `offset:<n>`,
+their bytes sit raw, block-linear with a block height of 2 GOBs, at the offsets in the mod file (`zlib`, `offset:<n>`,
 `blocklinear:2`). Unswizzling there and hashing as the core does gave `37C4DB4E3EF71BFC`, `255DA0741D818630`,
 `B587177B61C4C3F1` and `31FAD76082823B7F`: **confirmed**. The B, Y and raised icons come from the same walk (each at a
 512-byte step with the same corner), not seen by the core: not confirmed. The offsets are in the inflated base file;
 the update's `global.patch` (a binary patch the game applies itself) was not read, so an offset could move once it is
 applied, though every confirmed icon matched the 1.4.0 recording without it.
 
-**The font page has no source found**: its bytes are not in the inflated `global.data`, `init.data` or
-`Hotel/TitleScreen_Normal.data`. It may be in a scene not searched, in the update's patch, or built by the game while
-running. A recording is needed for it.
+**The font page is in `romfs/init.data`**: inflated (the same `zlib` as `global.data`), its bytes sit raw at
+offset 111,013,256, block-linear with a block height of 16 GOBs (`zlib`, `offset:111013256`, `blocklinear:16`).
+Unswizzled there and hashed as the core does, it gave the recorded `A03E01CA7C262AB3`: **confirmed**. An earlier
+search missed it; the base file is enough, as for the icons (the update's `init.patch` was not applied, and the
+1.4.0 recording matched without it). With it every texture of the one group has a source.

@@ -1,7 +1,0 @@
-{
-  "extends": "violet.json",
-  "game": "Pokémon Scarlet",
-  "title_id": "0100A3D008C5C000",
-  "mod": "Scarlet Xbox prompts",
-  "recorded_on": "Pokémon Scarlet 4.0.0 (base v0 with the 4.0.0 update), English, RyuLinguine 1.5.88 (b730ec57), 2026-11-14: every texture of Violet's recipe recorded with the same hash"
-}

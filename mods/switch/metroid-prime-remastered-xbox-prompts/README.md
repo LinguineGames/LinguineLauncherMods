@@ -1,6 +1,6 @@
 # Metroid Prime Remastered: Xbox prompts
 
-Recipe: [recipe.json](recipe.json). Title `010012101468C000`. Recorded on
+Mod file: [mod.rlmod](mod.rlmod) (a texture part). Title `010012101468C000`. Recorded on
 **1.0.0**: the base game, no update on the machine (the core logged `Metroid Prime Remastered v1.0.0`). English,
 RyuLinguine 1.0.0+7060ec539 (the `feature/texture-hash-padding` build), 2026-11-28.
 
@@ -44,7 +44,7 @@ Checked and left alone: L, R, ZL, ZR, Plus, Minus, the sticks and the D-pad icon
 - **X/Y**: each X icon shows a Y, drawn in from the Joy-Con picture's Y (BC7 drawn in R, G and B, `"ground": "rows"`,
   `clear` 3); each Y icon is laid with its X's bytes. The Ys were never recorded: their hashes were worked out
   from the game file (unswizzled and hashed exactly as the core does, the way that gave every recorded icon of the
-  same packs its recorded hash), so the recipe vouches for them with the new `unrecorded_ok`. Without them, a Y
+  same packs its recorded hash), so the mod file vouches for them with the new `unrecorded_ok`. Without them, a Y
   prompt the game draws on a screen not reached would read X beside an X drawn as Y.
 - **The Joy-Con picture**: its four letters exchanged in place (A with B, X with Y, `"height": "donor"`), so the
   right button reads B, the bottom A, the top Y and the left X, as on an Xbox pad, and the labels beside each button
@@ -86,8 +86,15 @@ at the start, block height 1 GOB for these 36x36 icons. The chain is written `pa
 - The in-game icons are in `romfs/Preload/MPR1/GuiSysMP1.pak` (also in `romfs/UI/MPR1/UIMP1.pak`), the front end's
   in `romfs/Preload/MPRT/PreloadFrontEndMPT.pak`. Unswizzled and hashed, every recorded icon matched its recorded
   hash: **confirmed** (and the 92x92 title tiles and 256x512 pictures of `StartupUI.pak` matched too).
-- Some textures of `GuiSysMP1.pak` (27, none of them button icons) stop the LZSS reader above, so the packing has a
-  second form not worked out.
-- **The Joy-Con picture has no source found**: it is not in the five UI packs read (`StartupUI.pak`,
-  `GuiSysMP1.pak`, `UIMP1.pak`, `PreloadMPT.pak`, `PreloadFrontEndMPT.pak`); it may be in
-  `romfs/Preload/DuplicateData.pak` (1.6 GB) or a world pack, not searched.
+- **The GPU section is one or more chunks**, each a 4-byte kind (3 for this LZSS) and then its LZSS stream; the
+  stream does not mark its own end, so a chunk ends where it has unpacked its share. A texture of one level has one
+  chunk (the icons above). A texture with more levels has its smaller levels, block-linear, in the
+  first chunk and its first level alone in the next: for a 1024x1024 BC7 texture of 11 levels, 351,744 bytes and then
+  1,048,576. A reader that runs one stream over the whole section (as the textures above allow) breaks at the second
+  chunk's kind word: most likely the "second form" an earlier reading met in 27 textures of `GuiSysMP1.pak`.
+- **The Joy-Con picture is in `romfs/Preload/MPR1/GuiSysMP1.pak`**, asset `39f68c7b9c755643978ee4ba770b3e9b` (format
+  `0x54`, 1024x1024, 11 levels): its second chunk, unswizzled with a block height of 16 GOBs and hashed as the core
+  does, gave the recorded `387A5BA774B86EFE`. The `HEAD` does not state the chunks' shares (the first is the GPU's
+  padded layout of the smaller levels, 351,744 bytes against 349,552 for their sizes added up), so the step names
+  them: `"chain": ["pack:TXTR:39f68c7b9c755643978ee4ba770b3e9b", "gpu-lzss:351744,1048576", "offset:351744",
+  "blocklinear:16"]`, built by the core to the recorded hash: **confirmed**.

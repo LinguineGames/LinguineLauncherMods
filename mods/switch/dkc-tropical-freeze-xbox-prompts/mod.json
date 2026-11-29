@@ -11,14 +11,16 @@
       ]
     }
   ],
-  "format": {
-    "id": "ryulinguine.texture-recipe",
-    "version": 1
-  },
+  "types": [
+    {
+      "id": "ryulinguine.mod",
+      "version": 1
+    }
+  ],
   "kinds": [
     "textures"
   ],
-  "revision": 1,
+  "revision": 3,
   "affects_play": false,
   "authors": [
     "Linguine Launcher"

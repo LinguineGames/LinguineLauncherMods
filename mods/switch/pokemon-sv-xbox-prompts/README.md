@@ -1,13 +1,14 @@
 # Pokémon Violet and Scarlet: Xbox prompts
 
-One mod for both games: Violet's recipe is [violet.json](violet.json), and Scarlet's, [scarlet.json](scarlet.json), extends it.
+One mod for both games, one mod file, [mod.rlmod](mod.rlmod): Violet's section holds the texture part, and
+Scarlet's section `extends` Violet's (by its title id).
 Violet's notes come first; [Scarlet's](#pokémon-scarlet) follow.
 
 ## Pokémon Violet
 
-Recipe: [violet.json](violet.json). Title `01008F6008C5E000`, recorded on **4.0.0** (base v0 with
+Mod file: [mod.rlmod](mod.rlmod), Violet's section. Title `01008F6008C5E000`, recorded on **4.0.0** (base v0 with
 the 4.0.0 update), English, RyuLinguine 1.5.88, 2026-11-14. Scarlet (`0100A3D008C5C000`) loads every one of these
-textures with the same hash; [its recipe](scarlet.json) extends this one, so a texture added here (a partner
+textures with the same hash; its section extends this one, so a texture added here (a partner
 filled in) is added to both.
 
 ### Where it was recorded
@@ -42,14 +43,14 @@ them; no button glyph was seen in running text (the tutorials write "X Button" i
   word BUTTON, from the same texture, drawn there. Only the disc's blocks change.
 - **40x40 A** shown as B, **tinted A** shown as B, **tinted Y** shown as X: drawn (the B from the small B, the X
   from the tinted Y's own top half mirrored). Their partners were never loaded, so these are built as halves,
-  vouched for in the recipe (`unpaired_ok`): left alone, the summary would show the 40x40 A beside the small B
+  vouched for in the mod file (`unpaired_ok`): left alone, the summary would show the 40x40 A beside the small B
   drawn as A, and the Rotom Phone the tinted Y beside the small X drawn as Y.
 
 ### What it does not cover
 
 - A 40x40 B, X or Y and a tinted B or X, if the game has them anywhere: not loaded in about an hour of play
   covering every menu above. If one appears, it shows its own letter; record it, fill in its hash (the partner
-  entries are already in the recipe), and build again.
+  entries are already in the mod file), and build again.
 - The tinted A was never seen drawn, so its swap is checked in the preview and by `--verify` but not on screen.
 
 ### Tried live (2026-11-14)
@@ -62,12 +63,12 @@ Rotom Phone (Y) exit and (X) →, then (X) exit and (Y) →.
 
 ## Pokémon Scarlet
 
-Recipe: [scarlet.json](scarlet.json). Title `0100A3D008C5C000`, recorded on **4.0.0** (base v0 with
+Mod file: [mod.rlmod](mod.rlmod), Scarlet's section. Title `0100A3D008C5C000`, recorded on **4.0.0** (base v0 with
 the 4.0.0 update), English, RyuLinguine 1.5.88, 2026-11-14.
 
 Scarlet draws its prompts from the very textures Violet does: every texture of
-[Violet's recipe](violet.json) was recorded in Scarlet with the same hash, format and size, and the mod built
-from Scarlet's recording is byte for byte the one built from Violet's. So the recipe only `extends` Violet's and
+Violet's section was recorded in Scarlet with the same hash, format and size, and the mod built
+from Scarlet's recording is byte for byte the one built from Violet's. So Scarlet's section only `extends` Violet's and
 gives Scarlet's game name, title ID, mod name and what it was recorded on; the textures, entries, groups and
 `unpaired_ok` reasons are Violet's, and a fix there is a fix for both.
 
@@ -78,12 +79,12 @@ map (with its tutorial); then, on a save carried over from Violet's recorded pla
 other's saves), the title screen, the main menu, the Pokémon summary (all pages) and the Rotom Phone again.
 Every 32x32 and 40x40 BC4 texture and every 52x70 BC5 texture loaded was decoded and looked at as contact sheets:
 the same button set as Violet (small A, B, X, Y, L, R, ZL, ZR, Plus, Minus, the stick icons; the 40x40 A; the
-tinted A and Y, and a tinted L stick icon), and no partner Violet's recipe is missing.
+tinted A and Y, and a tinted L stick icon), and no partner Violet's section is missing.
 
 ### What the mod covers, and what it does not
 
 The same as Violet's: see [its notes](#pokémon-violet). A 40x40 B, X or Y and a tinted B or X were not loaded
-in Scarlet either; if one is ever recorded in either game, fill its hash into Violet's recipe and both mods gain
+in Scarlet either; if one is ever recorded in either game, fill its hash into Violet's section and both games gain
 it.
 
 ### Tried live (2026-11-14)
@@ -93,3 +94,18 @@ The core log: `Texture replacement: 8 textures from "...Scarlet Xbox prompts\tex
 (mod off, then on): title PRESS (A) BUTTON, then PRESS (B) BUTTON; summary (A) Change Moves, (Y) Rearrange Moves,
 (B) Back, then (B) Change Moves, (X) Rearrange Moves, (A) Back; Rotom Phone (Y) exit and (X) →, then (X) exit
 and (Y) →.
+
+## Where the textures live in the game file (`source`): none, Oodle
+
+Violet keeps nearly the whole romfs in Game Freak's `romfs/arc/data.trpfs` (8 GB in Violet 4.0.0), with its index
+`romfs/arc/data.trpfd`: a FlatBuffers table of file hashes, the names of 23,589 `.trpak` packs, which pack holds each
+file, and each pack's size; `data.trpfs` begins `ONEPACK` and ends with a table of the packs' hashes and offsets. A
+`.trpak` is a FlatBuffers table of files, each with a compression kind, a size and its bytes. Thirteen packs read from
+across Violet 4.0.0's file (110 files) give every file compression kind 3, whose bytes begin `8C 06`: **Oodle Kraken**, RAD Game Tools' proprietary
+compression. No chain step follows it, and none is planned (the type takes no proprietary library), so the
+textures have no `source`: the mod is built from a recording only, and with no source for any group the games are
+hidden in the launcher. Scarlet's file was not read; it is expected to be the same.
+
+Not checked: whether any of the button textures sits in a pack of another compression kind (no uncompressed or
+zstd file was met in those thirteen), and which packs hold them (the packs' hashes in `data.trpfs` are not the
+FNV-1a 64 of their names as `data.trpfd` spells them, so no pack was found by name).

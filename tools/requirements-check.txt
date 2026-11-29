@@ -1,5 +1,5 @@
 # What the check needs on top of Python 3.12: the packages tools/xbox-prompts/make_mod.py imports, which the
-# format check of ryulinguine.texture-recipe reads recipes with. The versions the tools were built and tested with.
+# type check of ryulinguine.mod (tools/xbox-prompts/check_mod.py) reads a mod file's texture part with. The versions the tools were built and tested with.
 numpy==1.26.4
 scipy==1.13.1
 pillow==10.3.0

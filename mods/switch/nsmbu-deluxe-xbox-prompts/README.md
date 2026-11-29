@@ -1,7 +1,7 @@
 # New Super Mario Bros. U Deluxe: Xbox prompts
 
-Recipe: [recipe.json](recipe.json). Title `0100EA80032EA000`, recorded on **1.0.0** (the base game, no
-update; the core logged `Update none` and version 1.0.0), English, RyuLinguine 1.5.93, 2026-11-28. One recipe
+Mod file: [mod.rlmod](mod.rlmod) (a texture part). Title `0100EA80032EA000`, recorded on **1.0.0** (the base game, no
+update; the core logged `Update none` and version 1.0.0), English, RyuLinguine 1.5.93, 2026-11-28. One game section
 covers both games (New Super Mario Bros. U and New Super Luigi U): they are one title and share their layouts.
 Re-recorded the same day with the padding fix (title, file select, map menu, Button Settings); every texture
 of the current build comes from that recording.
@@ -48,9 +48,10 @@ sheets' plain letters.
 ## What it does not cover
 
 - **X and Y prompts in the KeyPict style** do not exist in the game file (PaKeyAssign holds only KeyPictA and
-  KeyPictB): the recipe names them with no hash, so nothing is expected to be missing.
+  KeyPictB): the mod file does not name them (it did once, with no hash, which left the mod marked as built
+  in part for a group that can never have a source).
 - **The Command layout's KeyPictA and KeyPictB** (Bc5Unorm 84x84; the layout also has a KeyPictY) were never loaded
-  in the recording; their hashes in the recipe are worked out from the game file (unswizzled with the file's own
+  in the recording; their hashes in the mod file are worked out from the game file (unswizzled with the file's own
   block height, the same way every recorded texture here matched), not seen by the core. The group builds once a
   recording holds them. Its Y has no X partner in the file.
 - Later worlds, Challenges, Boost Rush and Coin Battle were not recorded; their prompts are expected to be these
@@ -84,7 +85,7 @@ the four icon letters. On screen (mod off, then on): the file select's (B) Title
 R8Unorm 45x45 rows are 45 bytes, padded to 48 by the core's layout converter. Cores before the padding fix hashed
 the padding too, and it came from guest memory or a reused buffer, not the game file: the first recording held two
 different paddings of the same pixels, and one live run loaded a third, so the icon stayed Y X B A there while the
-prompts beside it were swapped. The recipe then listed both recorded copies of each letter (`BEBC1C1E`, `72FEF487`,
+prompts beside it were swapped. The mod then listed both recorded copies of each letter (`BEBC1C1E`, `72FEF487`,
 `52371010`, `E45DEE52` and `1AC60757`, `D7C690DD`, `7CCD11C6`, `32421601`), which matched only sometimes.
 
 The padding fix (RyuLinguine `feature/texture-hash-padding`, 7060ec539) hashes such a level with its padding counted
