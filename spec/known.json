@@ -9,7 +9,7 @@
   "types": {
     "ryulinguine.mod": {
       "core_family": "ryulinguine",
-      "versions": [1],
+      "versions": [1, 2],
       "kinds": {
         "textures": { "affects_play": false },
         "files": { "affects_play": true }

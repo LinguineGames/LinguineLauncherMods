@@ -14,7 +14,7 @@ import json
 import re
 
 TYPE = "ryulinguine.mod"
-VERSIONS = (1,)
+VERSIONS = (1, 2)
 
 MOST_BYTES = 1024 * 1024
 MOST_DEPTH = 24
