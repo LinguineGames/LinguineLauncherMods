@@ -1,6 +1,6 @@
 # Super Mario Odyssey: Xbox prompts
 
-Recipe: [recipe.json](recipe.json). Title `0100000000010000`. Recorded on **1.0.0**: the base game with no update. The core
+Mod file: [mod.rlmod](mod.rlmod) (a texture part). Title `0100000000010000`. Recorded on **1.0.0**: the base game with no update. The core
 logged `Update none` and `SUPER MARIO ODYSSEY v1.0.0`. English, RyuLinguine 1.5.93, 2026-11-28.
 
 ## Where it was recorded
@@ -82,7 +82,7 @@ The source is `romfs/LocalizedData/USen/LayoutData/FontData.szs`: Yaz0, then SAR
 BNTX inside the BFFNT, its texture 0, layer 0.
 
 It was found by walking the archive with the same Yaz0 / SARC / BFFNT / BNTX reader as New Super Mario Bros. U
-Deluxe's recipe, unswizzling each texture's first level with the BNTX's own block height, and hashing it as the
+Deluxe's mod file, unswizzling each texture's first level with the BNTX's own block height, and hashing it as the
 core does. It hashed to `6B7176C69C2DBAE1`: **confirmed**.
 
 `EUen` has the same `FontData.szs` (same size). Other languages' font archives were not checked; a language whose

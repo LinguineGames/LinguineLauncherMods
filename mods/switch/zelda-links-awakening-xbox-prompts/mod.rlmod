@@ -1,0 +1,53 @@
+{
+  "type": "ryulinguine.mod",
+  "version": 1,
+  "games": [
+    {
+      "game": "The Legend of Zelda: Link's Awakening",
+      "title_id": "01006BB00C6F0000",
+      "mod": "Link's Awakening Xbox prompts",
+      "recorded_on": "The Legend of Zelda: Link's Awakening 1.0.1 (base with the v65536 update laid over; the core logged version '1.0.1'), English (US), RyuLinguine 1.0.0+7060ec539 (feature/texture-hash-padding), 2026-11-28",
+      "texture_recipe": {
+        "textures": {
+          "pictogram": {"hash": "B33DBCB1C1797F92", "format": "R8G8B8A8Srgb", "width": 256, "height": 1024, "shows": "the text's pictogram font (one sheet, stored upside down, 61-pixel cells): the circled A, B, X and Y beside +, -, L, R, the sticks and the item pictures; every (A) Pin, (B) Back, (X)/(Y) Set item, (X) Memories and (Y) Hide markers the menus and messages write", "source": {"file": "romfs/region_common/ui/pictogram.bffnt", "chain": ["bffnt:bntx", "bntx:0"], "confirmed": true}},
+          "hud_x": {"hash": "2C23A97A7B983DC3", "format": "Bc3Srgb", "width": 48, "height": 48, "shows": "the X on a green disc: the label of the X item slot at the top right of the screen and on the Items page", "source": {"file": "romfs/regionUS/common/ui/GameRegionCommon.arc", "chain": ["sarc:timg/__Combined.bntx", "bntx:BtnX_01^q"], "confirmed": true}},
+          "hud_y": {"hash": "44121B7BAB7AA473", "format": "Bc3Srgb", "width": 48, "height": 48, "shows": "the Y on a green disc: the label of the Y item slot", "source": {"file": "romfs/regionUS/common/ui/GameRegionCommon.arc", "chain": ["sarc:timg/__Combined.bntx", "bntx:BtnY_01^q"], "confirmed": true}},
+          "interact_a": {"hash": "AEA32F99FECB2A16", "format": "Astc4x4Srgb", "width": 48, "height": 48, "shows": "the A of the action prompt beside Link ((A) Talk, (A) Check, (A) Lift); the game has no B in this style", "source": {"file": "romfs/regionUS/common/ui/GameRegionCommon.arc", "chain": ["sarc:timg/__Combined.bntx", "bntx:BtnA_00^w"], "confirmed": true}},
+          "icon_a": {"hash": "735CCB1E9A318528", "format": "Bc5Unorm", "width": 48, "height": 48, "shows": "the A icon (letter in R, disc in G): (A) Confirm on the System page's controls", "source": {"file": "romfs/regionUS/common/ui/GameRegionCommon.arc", "chain": ["sarc:timg/__Combined.bntx", "bntx:BtnA_00^t"], "confirmed": true}},
+          "icon_b": {"hash": "E41E9A2E40A11631", "format": "Bc5Unorm", "width": 48, "height": 48, "shows": "the B icon, the same style: (B) Attack on the System page's controls once the sword is held; recorded there, with the hash the game file gave", "unrecorded_ok": "a recording made before the sword is found lacks it; its hash is the one recorded with the sword held, the same the game file's texture gives unswizzled and hashed as the core does", "source": {"file": "romfs/regionUS/common/ui/GameRegionCommon.arc", "chain": ["sarc:timg/__Combined.bntx", "bntx:BtnB_00^t"], "confirmed": true}},
+          "icon_x": {"hash": "58EC1633316A3074", "format": "Bc5Unorm", "width": 48, "height": 48, "shows": "the X icon, the same style: the System page's controls once an item is set; hash from the game file (the same walk gave the B icon's hash, since recorded), not recorded yet", "source": {"file": "romfs/regionUS/common/ui/GameRegionCommon.arc", "chain": ["sarc:timg/__Combined.bntx", "bntx:BtnX_00^t"], "confirmed": false}},
+          "icon_y": {"hash": "B689A5923C49829F", "format": "Bc5Unorm", "width": 48, "height": 48, "shows": "the Y icon, the same style; hash from the game file, not recorded yet", "source": {"file": "romfs/regionUS/common/ui/GameRegionCommon.arc", "chain": ["sarc:timg/__Combined.bntx", "bntx:BtnY_00^t"], "confirmed": false}},
+          "icon_x_grey": {"hash": "5C7CA6D4A25889B4", "format": "Bc5Unorm", "width": 48, "height": 48, "shows": "a grey X on a white disc (Gm_HUDSetItemX, setting an item); hash from the game file, not recorded yet", "source": {"file": "romfs/regionUS/common/ui/GameRegionCommon.arc", "chain": ["sarc:timg/__Combined.bntx", "bntx:BtnX_03^t"], "confirmed": false}},
+          "icon_y_grey": {"hash": "A548F4C08B94C93C", "format": "Bc5Unorm", "width": 48, "height": 48, "shows": "a grey Y on a white disc (Gm_SetItem); hash from the game file, not recorded yet", "source": {"file": "romfs/regionUS/common/ui/GameRegionCommon.arc", "chain": ["sarc:timg/__Combined.bntx", "bntx:BtnY_03^t"], "confirmed": false}},
+          "grip": {"hash": "795854E7893B3452", "format": "Astc4x4Srgb", "width": 562, "height": 250, "shows": "the Switch in handheld mode drawn on the System page's controls: the right Joy-Con's A, B, X and Y lettered on its face buttons", "source": {"file": "romfs/region_common/ui/Game.arc", "chain": ["sarc:timg/__Combined.bntx", "bntx:SwGrip_00^w"], "confirmed": true}}
+        },
+        "entries": [
+          {"group": "font, HUD and recorded icons", "name": "the pictogram font's circled A and B exchanged, and X and Y", "texture": "pictogram",
+           "move_blocks": [{"from": [123, 963, 60, 60], "to": [184, 963]}, {"from": [123, 841, 60, 60], "to": [184, 841]}]},
+          {"group": "font, HUD and recorded icons", "name": "the X slot label shown as Y", "texture": "hud_x", "replace_with": "hud_y"},
+          {"group": "font, HUD and recorded icons", "name": "the Y slot label shown as X", "texture": "hud_y", "replace_with": "hud_x"},
+          {"group": "font, HUD and recorded icons", "name": "the action prompt's A shown with B", "texture": "interact_a",
+           "draw": [{"letter": {"channel": [0, 1, 2], "rect": [12, 11, 24, 24], "mask": "bright"},
+                     "from": {"texture": "pictogram", "channel": [0, 1, 2], "rect": [184, 963, 60, 60], "mask": "dark", "transform": "flip"}}]},
+          {"group": "font, HUD and recorded icons", "name": "the A icon shown with B", "texture": "icon_a",
+           "draw": [{"letter": {"channel": 0, "rect": [12, 11, 24, 24], "mask": "bright"},
+                     "from": {"texture": "pictogram", "channel": [0, 1, 2], "rect": [184, 963, 60, 60], "mask": "dark", "transform": "flip"}}]},
+          {"group": "font, HUD and recorded icons", "name": "the B icon shown as A", "texture": "icon_b", "replace_with": "icon_a"},
+          {"group": "font, HUD and recorded icons", "name": "the handheld picture's Joy-Con: the right button reads B, the bottom A, the top Y, the left X", "texture": "grip",
+           "draw": [{"letter": {"channel": [0, 1, 2], "rect": [533, 60, 12, 11], "mask": "bright", "threshold": 190},
+                     "from": {"rect": [514, 78, 12, 11], "mask": "bright", "threshold": 190}, "height": "donor"},
+                    {"letter": {"channel": [0, 1, 2], "rect": [514, 78, 12, 11], "mask": "bright", "threshold": 190},
+                     "from": {"rect": [533, 60, 12, 11], "mask": "bright", "threshold": 190}, "height": "donor"},
+                    {"letter": {"channel": [0, 1, 2], "rect": [515, 43, 11, 11], "mask": "bright", "threshold": 190},
+                     "from": {"rect": [496, 60, 11, 11], "mask": "bright", "threshold": 190}, "height": "donor"},
+                    {"letter": {"channel": [0, 1, 2], "rect": [496, 60, 11, 11], "mask": "bright", "threshold": 190},
+                     "from": {"rect": [515, 43, 11, 11], "mask": "bright", "threshold": 190}, "height": "donor"}]},
+          {"group": "X/Y icons", "name": "the X icon shown as Y", "texture": "icon_x", "replace_with": "icon_y"},
+          {"group": "X/Y icons", "name": "the Y icon shown as X", "texture": "icon_y", "replace_with": "icon_x"},
+          {"group": "greyed X/Y icons", "name": "the grey X icon shown as Y", "texture": "icon_x_grey", "replace_with": "icon_y_grey"},
+          {"group": "greyed X/Y icons", "name": "the grey Y icon shown as X", "texture": "icon_y_grey", "replace_with": "icon_x_grey"}
+        ]
+      }
+    }
+  ]
+}

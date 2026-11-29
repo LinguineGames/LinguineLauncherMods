@@ -1,6 +1,6 @@
 # Donkey Kong Country: Tropical Freeze: Xbox prompts
 
-Recipe: [recipe.json](recipe.json). Title `0100C1F0051B6000`, recorded on **1.0.0** (the
+Mod file: [mod.rlmod](mod.rlmod) (a texture part). Title `0100C1F0051B6000`, recorded on **1.0.0** (the
 base game, no update), English, RyuLinguine 1.5.88 (b730ec57), 2026-11-14.
 
 ## Where it was recorded
@@ -77,7 +77,7 @@ faded (B) ADD; the star sign (Y) / (X), then (X) / (Y); the pause menu.
 
 ## Where the textures live in the game file (`source`)
 
-Every texture of the recipe is in `romfs/UI/UIPak.pak`, a Retro Studios `RFRM` `PACK` like Metroid Prime
+Every texture of the mod file is in `romfs/UI/UIPak.pak`, a Retro Studios `RFRM` `PACK` like Metroid Prime
 Remastered's, but **big-endian** and with a shorter table: `ADIR` entries of 36 bytes (type, 16-byte asset ID, then
 the asset's offset and size as big-endian 64-bit numbers). A `TXTR` asset has a `HEAD` (format `0x37` for
 Astc5x5Unorm, width, height, all big-endian) and a `GPU ` section whose data, 28 bytes into it, is **one zlib

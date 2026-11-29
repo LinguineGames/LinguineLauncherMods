@@ -1,6 +1,6 @@
 # Metroid Prime Remastered: Xbox prompts
 
-Recipe: [recipe.json](recipe.json). Title `010012101468C000`. Recorded on
+Mod file: [mod.rlmod](mod.rlmod) (a texture part). Title `010012101468C000`. Recorded on
 **1.0.0**: the base game, no update on the machine (the core logged `Metroid Prime Remastered v1.0.0`). English,
 RyuLinguine 1.0.0+7060ec539 (the `feature/texture-hash-padding` build), 2026-11-28.
 
@@ -44,7 +44,7 @@ Checked and left alone: L, R, ZL, ZR, Plus, Minus, the sticks and the D-pad icon
 - **X/Y**: each X icon shows a Y, drawn in from the Joy-Con picture's Y (BC7 drawn in R, G and B, `"ground": "rows"`,
   `clear` 3); each Y icon is laid with its X's bytes. The Ys were never recorded: their hashes were worked out
   from the game file (unswizzled and hashed exactly as the core does, the way that gave every recorded icon of the
-  same packs its recorded hash), so the recipe vouches for them with the new `unrecorded_ok`. Without them, a Y
+  same packs its recorded hash), so the mod file vouches for them with the new `unrecorded_ok`. Without them, a Y
   prompt the game draws on a screen not reached would read X beside an X drawn as Y.
 - **The Joy-Con picture**: its four letters exchanged in place (A with B, X with Y, `"height": "donor"`), so the
   right button reads B, the bottom A, the top Y and the left X, as on an Xbox pad, and the labels beside each button

@@ -1,6 +1,6 @@
 # The Legend of Zelda: Link's Awakening: Xbox prompts
 
-Recipe: [recipe.json](recipe.json). Title `01006BB00C6F0000`. Recorded on **1.0.1**: the
+Mod file: [mod.rlmod](mod.rlmod) (a texture part). Title `01006BB00C6F0000`. Recorded on **1.0.1**: the
 base game with the v65536 update laid over it (the launcher found the update beside the game; the core logged
 `Loading update NCA from '...[v65536].nsp'` and the program's version `'1.0.1'`). English (US), RyuLinguine
 1.0.0+7060ec539 (the `feature/texture-hash-padding` build), 2026-11-28.
@@ -42,7 +42,7 @@ The B icon's hash was first taken from the game file (below) and only later reco
 recording gave the same hash. It is built from the recorded A (`replace_with`), and stays `unrecorded_ok` so a
 recording made before the sword still builds it: the System page cannot show a B beside a drawn B.
 
-From the game file, never recorded (the recipe holds them, by the hash the game file's texture unswizzles to, the
+From the game file, never recorded (the mod file holds them, by the hash the game file's texture unswizzles to, the
 walk that gave the B icon's hash before it was recorded):
 
 - the X and Y icons of that style (`58EC1633316A3074`, `B689A5923C49829F`, `BtnX_00^t`, `BtnY_00^t`), used by the
