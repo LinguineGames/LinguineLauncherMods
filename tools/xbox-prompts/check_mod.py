@@ -116,9 +116,11 @@ def chain_step(step, where):
         return name, argument
     if name == "pack" and argument is not None and argument.startswith("TXTR:") and re.fullmatch(r"[0-9A-Fa-f]{32}", argument[5:]):
         return name, argument
-    if name == "gpu-lzss" and (argument is None or re.fullmatch(r"[0-9]{1,10}(,[0-9]{1,10}){0,31}", argument)):
-        if argument is not None and not all(0 < int(n) <= MOST_UNPACKED for n in argument.split(",")):
-            raise Refused(f"{where}: gpu-lzss's chunk sizes are whole numbers, 1 to {MOST_UNPACKED}")
+    if name == "gpu-lzss" and (argument is None or re.fullmatch(r"[0-9]{1,10}(,[0-9]{1,10}){0,15}", argument)):
+        shares = [] if argument is None else [int(n) for n in argument.split(",")]
+        if not all(n >= 4 and n % 4 == 0 for n in shares) or sum(shares) > MOST_UNPACKED:
+            raise Refused(f"{where}: gpu-lzss's shares are 1 to 16 whole numbers of bytes, each a multiple of 4 and at least 4, "
+                          f"at most {MOST_UNPACKED} in all")
         return name, argument
     raise Refused(f"{where}: {step!r} is not a chain step of the type")
 

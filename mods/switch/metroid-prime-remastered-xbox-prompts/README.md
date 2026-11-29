@@ -94,8 +94,7 @@ at the start, block height 1 GOB for these 36x36 icons. The chain is written `pa
   chunk's kind word: most likely the "second form" an earlier reading met in 27 textures of `GuiSysMP1.pak`.
 - **The Joy-Con picture is in `romfs/Preload/MPR1/GuiSysMP1.pak`**, asset `39f68c7b9c755643978ee4ba770b3e9b` (format
   `0x54`, 1024x1024, 11 levels): its second chunk, unswizzled with a block height of 16 GOBs and hashed as the core
-  does, gave the recorded `387A5BA774B86EFE`. It has **no `source` yet**, because no defined step reaches it: `gpu-lzss`
-  is defined for a section of one chunk. Needed: `gpu-lzss` defined over every chunk of the section, laid end to end,
-  each chunk's unpacked size known from the `HEAD` (the block-linear sizes of the levels it holds); the source would
-  then be `"chain": ["pack:TXTR:39f68c7b9c755643978ee4ba770b3e9b", "gpu-lzss", "offset:351744", "blocklinear:16"]`.
-  Until a format version defines that, the picture is built from the recording only.
+  does, gave the recorded `387A5BA774B86EFE`. The `HEAD` does not state the chunks' shares (the first is the GPU's
+  padded layout of the smaller levels, 351,744 bytes against 349,552 for their sizes added up), so the step names
+  them: `"chain": ["pack:TXTR:39f68c7b9c755643978ee4ba770b3e9b", "gpu-lzss:351744,1048576", "offset:351744",
+  "blocklinear:16"]`, built by the core to the recorded hash: **confirmed**.

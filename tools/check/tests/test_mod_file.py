@@ -152,7 +152,7 @@ class ModFileCheckTests(unittest.TestCase):
             (mod(section(title_id="0100", texture_recipe=texture_part())), "is not 16 hexadecimal digits"),
             (mod(section(texture_recipe=texture_part()), section(GAME_A.lower(), texture_recipe=texture_part())), "one section a game"),
             (mod(section(recorded_on="x" * 4097, texture_recipe=texture_part())), "over 4096 characters"),
-            ("[" * 17 + "]" * 17, "nests 17 deep"),
+            ("[" * 25 + "]" * 25, "nests 25 deep"),
         ]
         for data, expected in cases:
             with self.subTest(expected=expected):
@@ -213,7 +213,9 @@ class ModFileCheckTests(unittest.TestCase):
             (["blocklinear:3"], "is not a chain step"),
             (["lz4", "bntx:0"], "is not a chain step"),
             (["gpu-lzss:12,x", "blocklinear:1"], "is not a chain step"),
-            (["gpu-lzss:0", "blocklinear:1"], "chunk sizes are whole numbers"),
+            (["gpu-lzss:0", "blocklinear:1"], "shares are 1 to 16 whole numbers"),
+            (["gpu-lzss:6", "blocklinear:1"], "each a multiple of 4"),
+            (["gpu-lzss:" + ",".join(["4"] * 17), "blocklinear:1"], "is not a chain step"),
             (["zstd:romfs/a|bntx:0", "bntx:0"], "is not a step to a dictionary"),
             (["sarc:" + "x" * 513, "bntx:0"], "long or unprintable argument"),
         ]
