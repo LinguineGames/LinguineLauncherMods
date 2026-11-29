@@ -1,0 +1,29 @@
+{
+  "spec": 1,
+  "name": "Xbox prompts",
+  "description": "Shows the A, B, X and Y button pictures where an Xbox controller has them: the button icons in every layout and the button glyphs in running text.",
+  "games": [
+    {
+      "id": "01004D300C5AE000",
+      "name": "Kirby and the Forgotten Land",
+      "versions": [
+        "1.1.0"
+      ]
+    }
+  ],
+  "types": [
+    {
+      "id": "ryulinguine.mod",
+      "version": 1
+    }
+  ],
+  "kinds": [
+    "textures",
+    "files"
+  ],
+  "revision": 1,
+  "affects_play": false,
+  "authors": [
+    "Linguine Launcher"
+  ]
+}
