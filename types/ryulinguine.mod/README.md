@@ -1,4 +1,4 @@
-# Type `ryulinguine.mod`, version 1
+# Type `ryulinguine.mod`, versions 1 and 2
 
 The mod file RyuLinguine builds a mod from: an Xbox-prompts mod, or any mod that lays a game's textures anew or
 edits the files that hold them. The type belongs to the RyuLinguine core family (`spec/known.json`); the launcher
@@ -9,6 +9,18 @@ document of it says the same.
 
 A change an older builder could not follow (a new step, a new container, a new edit) makes a new version, written as
 a new section here and a new version in `spec/known.json`; a field an older builder may ignore does not.
+
+## Versions
+
+| Version | What it adds | First core |
+|---|---|---|
+| 1 | The file, both parts, every step and edit below not marked otherwise | RyuLinguine 1.5.106 |
+| 2 | The chain steps `oodle-kraken`, `trpfs` and `trpak` (Pokémon Scarlet and Violet) | the release after 1.5.106 |
+
+A file says the lowest version that holds every step it uses, in its own `version` and in `mod.json`'s `types`. A
+file using a step of a later version than it says is not valid: the core refuses it, and so does the type's check, so
+a core that builds only an earlier version is never offered a mod it cannot build. (Version 2's steps were first
+added to version 1 by mistake, after 1.5.106 was released, which then refused Pokémon's mod as not valid.)
 
 ## The file
 
@@ -29,7 +41,7 @@ a new section here and a new version in `spec/known.json`; a field an older buil
 ```json
 {
   "type": "ryulinguine.mod",
-  "version": 1,
+  "version": 2,
   "games": [
     {
       "game": "Pokémon Violet",
@@ -66,7 +78,7 @@ shows as the lines it touches.
 | Key | Type | Required | Meaning |
 |---|---|---|---|
 | `type` | string | yes | `"ryulinguine.mod"`. Missing or not a string: the file is not valid. Another string: a type this core does not build. |
-| `version` | whole number | yes | `1`. Another: a version this core does not build. |
+| `version` | whole number | yes | `1` or `2` (above). Another: a version this core does not build. |
 | `games` | array of 1 to 32 game sections | yes | Below. |
 
 Nothing else; an unknown key is refused.
@@ -176,9 +188,9 @@ first. Any other order is refused. A step a core does not build yet leaves its g
 | `pack:TXTR:<asset id>` | Retro Studios' RFRM pack (Metroid Prime Remastered): the member by its 16-byte asset ID, 32 hexadecimal digits. |
 | `gpu-lzss` | The LZSS of 4-byte units a `TXTR`'s `GPU ` section of one chunk is packed with: its first 32 bits say how (3, this LZSS), then one flag byte for eight items, top bit first, a set flag a two-byte back reference (units less one in the first byte's top four bits, distance in units in the low twelve), a clear one a 4-byte unit as it is; the stream runs to the section's end. |
 | `gpu-lzss:<share>,<share>,…` | A `GPU ` section of several chunks laid end to end, each its kind (3) then its LZSS stream, which does not mark its own end: a chunk ends where it has unpacked its share, and the next chunk's kind follows. Every chunk's share is given, in order: 1 to 16 whole numbers of bytes, each a multiple of 4 and at least 4, at most 256 MB in all (the TXTR's `HEAD` does not state them: the first share is the GPU's padded layout of the smaller levels). A chunk refers back only into its own bytes. Metroid Prime Remastered's Joy-Con picture: `["pack:TXTR:39f68c7b9c755643978ee4ba770b3e9b", "gpu-lzss:351744,1048576", "offset:351744", "blocklinear:16"]`. |
-| `oodle-kraken:<size>` | Oodle Kraken, decompressed to exactly *size* bytes (0 to 268435456), the size its container records (Kraken data does not say it). The RyuLinguine core decodes it with its own decoder, written from a specification; data left over, or any part of the format it does not know, is refused. Where a TRPAK holds the data, `trpak` decompresses it itself: this step is for Kraken data in a container no step reads. |
-| `trpfs:<file>` | Game Freak's file system (Pokémon Scarlet and Violet's `romfs/arc/data.trpfs`): the TRPAK pack that holds *file*, found through the index beside it (`data.trpfd` for `data.trpfs`). *file* is the file's path as the game names it (`appli/…/x.bntx`), or its hash, 16 hexadecimal digits: FNV-1a 64 of the path's UTF-8 with Game Freak's offset basis, `0xCBF29CE484222645` (not the standard `…2325`), and the standard prime; the TRPFS knows a pack by the same hash of its name in the index (`arc/….trpak`). Only the index, the TRPFS's table and the one pack are read, however large the file. First in a chain only. |
-| `trpak:<file>` | A file in a TRPAK pack, by its path or hash as for `trpfs`, unpacked: stored as it is (kind 255), or Oodle Kraken (kind 3) to the size the pack gives. Another kind is refused. |
+| `oodle-kraken:<size>` | **Version 2.** Oodle Kraken, decompressed to exactly *size* bytes (0 to 268435456), the size its container records (Kraken data does not say it). The RyuLinguine core decodes it with its own decoder, written from a specification; data left over, or any part of the format it does not know, is refused. Where a TRPAK holds the data, `trpak` decompresses it itself: this step is for Kraken data in a container no step reads. |
+| `trpfs:<file>` | **Version 2.** Game Freak's file system (Pokémon Scarlet and Violet's `romfs/arc/data.trpfs`): the TRPAK pack that holds *file*, found through the index beside it (`data.trpfd` for `data.trpfs`). *file* is the file's path as the game names it (`appli/…/x.bntx`), or its hash, 16 hexadecimal digits: FNV-1a 64 of the path's UTF-8 with Game Freak's offset basis, `0xCBF29CE484222645` (not the standard `…2325`), and the standard prime; the TRPFS knows a pack by the same hash of its name in the index (`arc/….trpak`). Only the index, the TRPFS's table and the one pack are read, however large the file. First in a chain only. |
+| `trpak:<file>` | **Version 2.** A file in a TRPAK pack, by its path or hash as for `trpfs`, unpacked: stored as it is (kind 255), or Oodle Kraken (kind 3) to the size the pack gives. Another kind is refused. |
 
 ### An entry
 

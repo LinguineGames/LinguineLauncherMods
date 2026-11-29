@@ -1,4 +1,4 @@
-"""The type check for `ryulinguine.mod` version 1 (types/ryulinguine.mod/README.md), until the core has a check-only
+"""The type check for `ryulinguine.mod` versions 1 and 2 (types/ryulinguine.mod/README.md), until the core has a check-only
 mode: reads a mod file as the core reads it, with no game.
 
     py -3.12 -I check_mod.py <mod file> --game <game id> [--game <game id> ...]
@@ -48,6 +48,9 @@ COPY_KEYS = ("file", "at")
 RANGE_KEYS = ("a", "b", "length")
 SOURCE_KEYS = ("file", "chain", "confirmed")
 DISK_REFUSED = re.compile(r"^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])$")
+# The version of the type that added a chain step; a step not named here is version 1's. A file using a step of a later
+# version than it says is refused, as the core refuses it, so a core building only the earlier version is never offered it.
+STEP_VERSIONS = {"oodle-kraken": 2, "trpfs": 2, "trpak": 2}
 
 
 class Refused(Exception):
@@ -361,6 +364,18 @@ def check_archive_part(part, where):
                 taken += mine
 
 
+def check_versions(section, version, where):
+    """Every chain step a section reads through, against the version its file says (only a texture's source chain may
+    hold a step a later version added: a file's chain and an edit's at take none of them)."""
+    texture = section.get("texture_recipe")
+    for name, ref in (texture or {}).get("textures", {}).items():
+        for step in ((ref.get("source") or {}).get("chain") or []):
+            kind = step.partition(":")[0]
+            if STEP_VERSIONS.get(kind, 1) > version:
+                raise Refused(f"{where}: texture \"{name}\": chain step {step!r} came in version {STEP_VERSIONS[kind]} "
+                              f"of {modfile.TYPE}, and the file says version {version}")
+
+
 def has_source(ref):
     source = ref.get("source")
     return bool(ref.get("hash")) and isinstance(source, dict) and isinstance(source.get("file"), str) and bool(source["file"])
@@ -393,7 +408,8 @@ def check(path, games):
     try:
         with open(path, "rb") as f:
             data = f.read()
-        sections = modfile.sections_of(modfile.parse(data, name), name)
+        parsed = modfile.parse(data, name)
+        sections = modfile.sections_of(parsed, name)
     except OSError as error:
         return {"failures": [{"file": name, "message": f"cannot be read: {error}"}], "warnings": [], "games": {}}
     except modfile.ModFileError as error:
@@ -406,6 +422,7 @@ def check(path, games):
                 check_texture_part(recipe, f"{where}, texture_recipe")
             if "archive_edit" in section:
                 check_archive_part(section["archive_edit"], f"{where}, archive_edit")
+            check_versions(section, parsed["version"], where)
         except Refused as error:
             failures.append({"file": name, "message": str(error)})
             continue

@@ -144,7 +144,7 @@ class ModFileCheckTests(unittest.TestCase):
             (json.dumps(mod()).replace('"width": 32', '"width": 32.0', 1), "is not a whole number as written"),
             (mod(colour="red"), "unknown key colour"),
             (mod(type="ryulinguine.texture-recipe"), "is of type \"ryulinguine.texture-recipe\""),
-            (mod(version=2), "version 2 of ryulinguine.mod"),
+            (mod(version=3), "version 3 of ryulinguine.mod"),
             ({"version": 1, "games": []}, "has no \"type\" string"),
             (mod(games=[]), "games is a list of 1 to 32"),
             (mod(section(), ), "has no part"),
@@ -189,10 +189,17 @@ class ModFileCheckTests(unittest.TestCase):
             with self.subTest(expected=expected):
                 self.assertRefused(data, expected)
 
-    def chain(self, steps, file="romfs/made/up.bin"):
+    def chain(self, steps, file="romfs/made/up.bin", version=2):
         part = texture_part()
         part["textures"]["a"]["source"] = {"file": file, "chain": steps}
-        return mod(section(texture_recipe=part))
+        return mod(section(texture_recipe=part), version=version)
+
+    def test_a_step_of_a_later_version_is_refused(self):
+        for steps in (["trpfs:ui/made/up.bntx", "trpak:ui/made/up.bntx", "bntx:a"], ["offset:16", "oodle-kraken:4096", "bntx:0"]):
+            with self.subTest(steps=steps):
+                self.assertRefused(self.chain(steps, version=1), "came in version 2 of ryulinguine.mod, and the file says version 1")
+                self.assertEqual(self.run_check(self.chain(steps, version=2))["failures"], [])
+        self.assertEqual(self.run_check(self.chain(["zlib", "offset:4096", "blocklinear:2"], version=1))["failures"], [])
 
     def test_the_source_chain(self):
         good = [
