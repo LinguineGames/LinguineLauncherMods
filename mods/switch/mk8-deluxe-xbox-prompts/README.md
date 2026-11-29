@@ -1,6 +1,6 @@
 # Mario Kart 8 Deluxe: Xbox prompts
 
-Recipe: [recipe.json](recipe.json). Title `0100152000022000`. Recorded on **1.0.0**: the base game with no
+Mod file: [mod.rlmod](mod.rlmod) (a texture part). Title `0100152000022000`. Recorded on **1.0.0**: the base game with no
 update (the core logged `Update none` and version `1.0.0`). English, RyuLinguine 1.0.0+7060ec539 (the
 `feature/texture-hash-padding` build), 2026-11-28.
 
@@ -49,7 +49,7 @@ Checked and left alone:
   the Joy-Con pictures of the demo and controller screens: shown only for those controllers.
 - **The message font's Wii and Wii U glyphs** (the row above the Switch's: the Wii Remote's A and B trigger, 1, 2, C,
   Z, the Classic Controller's lowercase a, b, x, y), left over from Mario Kart 8: the Switch game never draws them.
-  The spike's catalog exchanged the lowercase x and y; this recipe does not touch that row.
+  The spike's catalog exchanged the lowercase x and y; this mod does not touch that row.
 - The other font sheets (turbo_MARIOFont's eight layers, the message font's first three, DigitalNum, PointNum): text
   only.
 

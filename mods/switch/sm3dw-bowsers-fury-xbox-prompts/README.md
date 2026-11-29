@@ -1,8 +1,8 @@
 # Super Mario 3D World + Bowser's Fury: Xbox prompts
 
-Recipe: [recipe.json](recipe.json). Title `010028600EBDA000`, recorded on **1.0.0**: the
+Mod file: [mod.rlmod](mod.rlmod) (a texture part). Title `010028600EBDA000`, recorded on **1.0.0**: the
 file is named `[v1.1.0]`, but the core logged `Update none` and ran version 1.0.0. English, RyuLinguine 1.5.88
-(b730ec57), 2026-11-15. One recipe covers both games: they are one title and share the font.
+(b730ec57), 2026-11-15. One game section covers both games: they are one title and share the font.
 
 ## Where it was recorded
 

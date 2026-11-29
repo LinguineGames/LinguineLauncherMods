@@ -1,0 +1,48 @@
+{
+  "type": "ryulinguine.mod",
+  "version": 1,
+  "games": [
+    {
+      "game": "New Super Mario Bros. U Deluxe",
+      "title_id": "0100EA80032EA000",
+      "mod": "New Super Mario Bros. U Deluxe Xbox prompts",
+      "recorded_on": "New Super Mario Bros. U Deluxe 1.0.0 (base, no update; the core logged \"Update none\" and version 1.0.0), English, RyuLinguine 1.5.93, 2026-11-28; the icon letters re-recorded with the padding fix (RyuLinguine feature/texture-hash-padding 7060ec539), 2026-11-28",
+      "texture_recipe": {
+        "textures": {
+          "prompt_a": {"hash": "37799B3D4E549200", "format": "R8G8Unorm", "width": 84, "height": 84, "shows": "the A button of the prompts (KeyPictA; red channel: ring and letter, green: the disc): (A) Confirm on Choose a character", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/PaKeyAssign.Nin_NX_NVN.szs", "yaz0", "sarc:PaKeyAssign.arc", "sarc:timg/__Combined.bntx", "bntx:KeyPictA_00^f"], "confirmed": true}},
+          "prompt_b": {"hash": "8F3502CD65EAACD9", "format": "R8G8Unorm", "width": 84, "height": 84, "shows": "the B button of the prompts, the same style (KeyPictB): the back corner's (B) on every menu", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/PaKeyAssign.Nin_NX_NVN.szs", "yaz0", "sarc:PaKeyAssign.arc", "sarc:timg/__Combined.bntx", "bntx:KeyPictB_00^f"], "confirmed": true}},
+          "prompt_x": {"hash": null, "format": "R8G8Unorm", "width": 84, "height": 84, "shows": "the X button in the prompts' style: the game file has no KeyPictX beside KeyPictA and KeyPictB (PaKeyAssign), so none is expected"},
+          "prompt_y": {"hash": null, "format": "R8G8Unorm", "width": 84, "height": 84, "shows": "the Y button in the prompts' style: likewise not in the game file"},
+          "command_a": {"hash": "292612F5B80B7DE6", "format": "Bc5Unorm", "width": 84, "height": 84, "shows": "the A button of the Command layout (KeyPictA, Bc5): never loaded in the recording; hash worked out from the game file", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/Command.Nin_NX_NVN.szs", "yaz0", "sarc:Command.arc", "sarc:timg/__Combined.bntx", "bntx:KeyPictA_00^t"], "confirmed": false}},
+          "command_b": {"hash": "ADA1B6509453E402", "format": "Bc5Unorm", "width": 84, "height": 84, "shows": "the B button of the Command layout (KeyPictB, Bc5): likewise", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/Command.Nin_NX_NVN.szs", "yaz0", "sarc:Command.arc", "sarc:timg/__Combined.bntx", "bntx:KeyPictB_00^t"], "confirmed": false}},
+          "disc_a": {"hash": "4B8803DCCEB352A8", "format": "Bc5Unorm", "width": 83, "height": 83, "shows": "the A disc on the controller pictures of the Button Settings pages (KeyPictSetUpA; also in SetUpBtnDL)", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/SetUpBtn.Nin_NX_NVN.szs", "yaz0", "sarc:SetUpBtn.arc", "sarc:timg/__Combined.bntx", "bntx:KeyPictSetUpA_00^t"], "confirmed": true}},
+          "disc_b": {"hash": "652B7E215BAAE65B", "format": "Bc5Unorm", "width": 83, "height": 83, "shows": "the B disc on the controller pictures of the Button Settings pages (KeyPictSetUpB; also in SetUpBtnDL)", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/SetUpBtn.Nin_NX_NVN.szs", "yaz0", "sarc:SetUpBtn.arc", "sarc:timg/__Combined.bntx", "bntx:KeyPictSetUpB_00^t"], "confirmed": true}},
+          "disc_x": {"hash": "31F00497798E0657", "format": "Bc5Unorm", "width": 83, "height": 83, "shows": "the X disc on the controller pictures of the Button Settings pages (KeyPictSetUpX; also in SetUpBtnDL)", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/SetUpBtn.Nin_NX_NVN.szs", "yaz0", "sarc:SetUpBtn.arc", "sarc:timg/__Combined.bntx", "bntx:KeyPictSetUpX_00^t"], "confirmed": true}},
+          "disc_y": {"hash": "08A94AAA4FD9A837", "format": "Bc5Unorm", "width": 83, "height": 83, "shows": "the Y disc on the controller pictures of the Button Settings pages (KeyPictSetUpY; also in SetUpBtnDL)", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/SetUpBtn.Nin_NX_NVN.szs", "yaz0", "sarc:SetUpBtn.arc", "sarc:timg/__Combined.bntx", "bntx:KeyPictSetUpY_00^t"], "confirmed": true}},
+          "letter_a": {"hash": "57D45F9E24FE6567", "format": "R8Unorm", "width": 45, "height": 45, "shows": "a white A laid over the coloured pills of the Button Settings icon (bottom right of the map menu and the pause menu); known by its pixels with the row padding counted as zero, which needs a RyuLinguine core with that fix", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/Pa4BtnSettingBtn.Nin_NX_NVN.szs", "yaz0", "sarc:Pa4BtnSettingBtn.arc", "sarc:timg/__Combined.bntx", "bntx:4BtnSettingA_00^d"], "confirmed": false}},
+          "letter_b": {"hash": "594A30F4E2F14B1C", "format": "R8Unorm", "width": 45, "height": 45, "shows": "a white B laid over the coloured pills of the Button Settings icon (bottom right of the map menu and the pause menu); known by its pixels with the row padding counted as zero, which needs a RyuLinguine core with that fix", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/Pa4BtnSettingBtn.Nin_NX_NVN.szs", "yaz0", "sarc:Pa4BtnSettingBtn.arc", "sarc:timg/__Combined.bntx", "bntx:4BtnSettingB_00^d"], "confirmed": false}},
+          "letter_x": {"hash": "34C06961D7524384", "format": "R8Unorm", "width": 45, "height": 45, "shows": "a white X laid over the coloured pills of the Button Settings icon (bottom right of the map menu and the pause menu); known by its pixels with the row padding counted as zero, which needs a RyuLinguine core with that fix", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/Pa4BtnSettingBtn.Nin_NX_NVN.szs", "yaz0", "sarc:Pa4BtnSettingBtn.arc", "sarc:timg/__Combined.bntx", "bntx:4BtnSettingX_00^d"], "confirmed": false}},
+          "letter_y": {"hash": "801395A05A743419", "format": "R8Unorm", "width": 45, "height": 45, "shows": "a white Y laid over the coloured pills of the Button Settings icon (bottom right of the map menu and the pause menu); known by its pixels with the row padding counted as zero, which needs a RyuLinguine core with that fix", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/Pa4BtnSettingBtn.Nin_NX_NVN.szs", "yaz0", "sarc:Pa4BtnSettingBtn.arc", "sarc:timg/__Combined.bntx", "bntx:4BtnSettingY_00^d"], "confirmed": false}},
+          "font_symbols": {"hash": "9A17B9DB12FEE679", "format": "Bc4Unorm", "width": 1024, "height": 1024, "shows": "sheet 60 of the message font (outlined, stored upside down): the circled A, B, X, Y glyphs text can name buttons with, and other symbols", "source": {"file": "romfs/Font/BmpFont_US.szs", "chain": ["yaz0", "sarc:redpro_MessageFontOutline_42.bffnt", "bffnt:bntx", "bntx:0", "layer:60"], "confirmed": true}}
+        },
+        "entries": [
+          {"group": "prompt A/B", "name": "the prompts' A shown as B", "texture": "prompt_a", "replace_with": "prompt_b"},
+          {"group": "prompt A/B", "name": "the prompts' B shown as A", "texture": "prompt_b", "replace_with": "prompt_a"},
+          {"group": "prompt X/Y", "name": "the prompts' X shown as Y", "texture": "prompt_x", "replace_with": "prompt_y"},
+          {"group": "prompt X/Y", "name": "the prompts' Y shown as X", "texture": "prompt_y", "replace_with": "prompt_x"},
+          {"group": "Command A/B", "name": "the Command layout's A shown as B", "texture": "command_a", "replace_with": "command_b"},
+          {"group": "Command A/B", "name": "the Command layout's B shown as A", "texture": "command_b", "replace_with": "command_a"},
+          {"group": "disc A/B", "name": "the A disc shown as B", "texture": "disc_a", "replace_with": "disc_b"},
+          {"group": "disc A/B", "name": "the B disc shown as A", "texture": "disc_b", "replace_with": "disc_a"},
+          {"group": "disc X/Y", "name": "the X disc shown as Y", "texture": "disc_x", "replace_with": "disc_y"},
+          {"group": "disc X/Y", "name": "the Y disc shown as X", "texture": "disc_y", "replace_with": "disc_x"},
+          {"group": "icon letters A/B", "name": "the icon letter A shown as B", "texture": "letter_a", "replace_with": "letter_b"},
+          {"group": "icon letters A/B", "name": "the icon letter B shown as A", "texture": "letter_b", "replace_with": "letter_a"},
+          {"group": "icon letters X/Y", "name": "the icon letter X shown as Y", "texture": "letter_x", "replace_with": "letter_y"},
+          {"group": "icon letters X/Y", "name": "the icon letter Y shown as X", "texture": "letter_y", "replace_with": "letter_x"},
+          {"group": "font A/B and X/Y", "name": "the message font's circled A and B exchanged, and X and Y", "texture": "font_symbols", "move_blocks": [{"from": [0, 836, 80, 80], "to": [912, 936]}, {"from": [80, 836, 76, 80], "to": [164, 836]}]}
+        ]
+      }
+    }
+  ]
+}

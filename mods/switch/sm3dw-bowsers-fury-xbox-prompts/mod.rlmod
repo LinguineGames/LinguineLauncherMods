@@ -1,0 +1,24 @@
+{
+  "type": "ryulinguine.mod",
+  "version": 1,
+  "games": [
+    {
+      "game": "Super Mario 3D World + Bowser's Fury",
+      "title_id": "010028600EBDA000",
+      "mod": "3D World + Bowser's Fury Xbox prompts",
+      "recorded_on": "Super Mario 3D World + Bowser's Fury 1.0.0 (the XCI named [v1.1.0]; the core logged \"Update none\" and version 1.0.0), English, RyuLinguine 1.5.88, 2026-11-15",
+      "texture_recipe": {
+        "textures": {
+          "font_buttons": { "hash": "A53E31EC1D75F11A", "format": "Bc4Unorm", "width": 1024, "height": 1024, "shows": "the third layer of the UI font's glyph sheet (stored upside down): the A, B, X and Y discs and the other button glyphs every prompt of both games is typeset with", "source": {"file": "romfs/LocalizedData/UsEn/LayoutData/FontData.szs", "chain": ["yaz0", "sarc:nintendo_NTLG_DB_002_Switch_50px.bffnt", "bffnt:bntx", "bntx:0", "layer:2"], "confirmed": true} }
+        },
+        "entries": [
+          { "group": "font sheet A/B and X/Y", "name": "the font's A and B glyphs exchanged, and X and Y", "texture": "font_buttons",
+            "move_blocks": [
+              { "from": [112, 336, 56, 56], "to": [168, 336] },
+              { "from": [224, 336, 56, 56], "to": [280, 336] }
+            ] }
+        ]
+      }
+    }
+  ]
+}
