@@ -1,0 +1,41 @@
+{
+  "type": "ryulinguine.mod",
+  "version": 1,
+  "games": [
+    {
+      "game": "Kirby and the Forgotten Land",
+      "title_id": "01004D300C5AE000",
+      "mod": "Kirby Xbox prompts",
+      "recorded_on": "Kirby and the Forgotten Land 1.1.0 for the files (the makers' tool tools/kirby-xbox-prompts, 2026-11-28); the glyph sheet's hash from 1.0.0 (the prompt-swap spike), its source found and hashed on 1.0.0 and 1.1.0 (2026-11-29)",
+      "texture_recipe": {
+        "textures": {
+          "glyph_sheet": { "hash": "539DD0338ADC3F10", "format": "Bc4Unorm", "width": 1024, "height": 1024, "source": { "file": "romfs/font/Region/STD/Ext-Operation.bffnt.cmp", "chain": ["offset:4", "zstd", "bffnt:bntx", "bntx:0", "layer:0"], "confirmed": true }, "shows": "the button font's glyph sheet (Ext-Operation, sheet 0) running text draws button glyphs from" }
+        },
+        "entries": [
+          { "group": "A/B and X/Y", "name": "button glyphs in running text, A/B and X/Y exchanged", "texture": "glyph_sheet", "swaps": [{ "from": [244, 793, 96, 104], "to": [367, 793] }, { "from": [0, 797, 96, 104], "to": [121, 797] }, { "from": [489, 793, 96, 104], "to": [613, 793] }, { "from": [244, 913, 96, 104], "to": [367, 913] }, { "from": [736, 915, 96, 104], "to": [859, 915] }, { "from": [489, 913, 96, 104], "to": [613, 913] }] }
+        ]
+      },
+      "archive_edit": {
+        "files": {
+          "btnicon": { "file": "romfs/lyt/Cmn/BtnIcon/Parts.arc.cmp", "chain": ["sized:u32le", "zstd"], "sha256": "0e2ad5ca7b69e866787bdf67b8f992c77dba799c0418a8fbe3b58f8463ac685b" },
+          "arena_entry": { "file": "romfs/lyt/Arena/Entry/Parts.arc.cmp", "chain": ["sized:u32le", "zstd"], "sha256": "2cf6d32d2a2c976cdafdd3015b376dbe99b6e949c8d5d66f84923c11dbcbf749" },
+          "hero_panel": { "file": "romfs/lyt/Cmn/HeroPanel/Parts.arc.cmp", "chain": ["sized:u32le", "zstd"], "sha256": "a4c16a479e1847edf4febfe56d44ca5dc3bc366a9833a233c6806c9bbd6d725b" },
+          "mgame_ball": { "file": "romfs/lyt/MgameBall/Game/Parts.arc.cmp", "chain": ["sized:u32le", "zstd"], "sha256": "7ee083f2a2791cf25c3100c302370103cc51283edc61b5f72ef138a32ea20496" }
+        },
+        "edits": [
+          { "group": "A/B and X/Y", "name": "A button animation shows B", "file": "btnicon", "at": ["sarc:anim/CmnBtnIcon_BtnA.bflan"], "exchange_strings": [["BtnIconA^t", "BtnIconB^t"]], "count": 1 },
+          { "group": "A/B and X/Y", "name": "B button animation shows A", "file": "btnicon", "at": ["sarc:anim/CmnBtnIcon_BtnB.bflan"], "exchange_strings": [["BtnIconA^t", "BtnIconB^t"]], "count": 1 },
+          { "group": "A/B and X/Y", "name": "Large A button animation shows B", "file": "btnicon", "at": ["sarc:anim/CmnBtnIconLarge_BtnA.bflan"], "exchange_strings": [["BtnIconLargeA^t", "BtnIconLargeB^t"]], "count": 1 },
+          { "group": "A/B and X/Y", "name": "Large B button animation shows A", "file": "btnicon", "at": ["sarc:anim/CmnBtnIconLarge_BtnB.bflan"], "exchange_strings": [["BtnIconLargeA^t", "BtnIconLargeB^t"]], "count": 1 },
+          { "group": "A/B and X/Y", "name": "Arena entry's own A picture shows B", "file": "arena_entry", "at": ["sarc:timg/__Combined.bntx", "bntx:BtnIconA^t"], "copy_texture": { "file": "btnicon", "at": ["sarc:timg/__Combined.bntx", "bntx:BtnIconB^t"] }, "before_sha256": "c94c16a668305aab12332b59fd1ef611de1daf661a7ea1bdec8c7bb93992162a" },
+          { "group": "A/B and X/Y", "name": "Hero panel's own A picture shows B", "file": "hero_panel", "at": ["sarc:timg/__Combined.bntx", "bntx:BtnIconA^t"], "copy_texture": { "file": "btnicon", "at": ["sarc:timg/__Combined.bntx", "bntx:BtnIconB^t"] }, "before_sha256": "c94c16a668305aab12332b59fd1ef611de1daf661a7ea1bdec8c7bb93992162a" },
+          { "group": "A/B and X/Y", "name": "Ball minigame's own A picture shows B", "file": "mgame_ball", "at": ["sarc:timg/__Combined.bntx", "bntx:BtnIconA^t"], "copy_texture": { "file": "btnicon", "at": ["sarc:timg/__Combined.bntx", "bntx:BtnIconB^t"] }, "before_sha256": "c94c16a668305aab12332b59fd1ef611de1daf661a7ea1bdec8c7bb93992162a" },
+          { "group": "A/B and X/Y", "name": "X button animation shows Y", "file": "btnicon", "at": ["sarc:anim/CmnBtnIcon_BtnX.bflan"], "exchange_strings": [["BtnIconX^t", "BtnIconY^t"]], "count": 1 },
+          { "group": "A/B and X/Y", "name": "Y button animation shows X", "file": "btnicon", "at": ["sarc:anim/CmnBtnIcon_BtnY.bflan"], "exchange_strings": [["BtnIconX^t", "BtnIconY^t"]], "count": 1 },
+          { "group": "A/B and X/Y", "name": "Large X button animation shows Y", "file": "btnicon", "at": ["sarc:anim/CmnBtnIconLarge_BtnX.bflan"], "exchange_strings": [["BtnIconLargeX^t", "BtnIconLargeY^t"]], "count": 1 },
+          { "group": "A/B and X/Y", "name": "Large Y button animation shows X", "file": "btnicon", "at": ["sarc:anim/CmnBtnIconLarge_BtnY.bflan"], "exchange_strings": [["BtnIconLargeX^t", "BtnIconLargeY^t"]], "count": 1 }
+        ]
+      }
+    }
+  ]
+}

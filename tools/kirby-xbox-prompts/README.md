@@ -1,10 +1,10 @@
 # Kirby Xbox prompts
 
-**A maker's tool, not yet a mod of the repository.** Kirby's mod is archive edits (files laid over the game's
-romfs), not a texture recipe: it is another format its core is to define (`ryulinguine.file-recipe`, say; a
-format belongs to its core, see `spec/README.md`), not built yet. Until RyuLinguine defines and builds that format, this tool stays here in `tools/` and builds the mod
-on the person's machine from their own game files as before; it gets a folder under `mods/switch/` (its `mod.json`,
-its recipe, a thumbnail) when the format is in `spec/known.json`.
+**The makers' tool of the mod [switch/kirby-forgotten-land-xbox-prompts](../../mods/switch/kirby-forgotten-land-xbox-prompts/README.md).**
+Kirby's mod is mostly archive edits (files laid over the game's romfs): its mod file (`mod.rlmod`, type
+[ryulinguine.mod](../../types/ryulinguine.mod/README.md)) holds them as its **archive part**, and the glyph swaps as
+its **texture part**, all in one group. The core builds that file from the player's game; this tool builds the same
+built mod on the maker's machine from their own game files, and writes the mod file (`--write-mod`, below).
 
 Makes a mod for **Kirby and the Forgotten Land** (title `01004D300C5AE000`) that shows the button prompts as an
 Xbox pad has them: the Switch's A (right) is drawn as B, B (bottom) as A, X (top) as Y and Y (left) as X. It is
@@ -32,7 +32,20 @@ only the intended bytes differ, each animation name is its partner's (8 bytes in
 holds the partner's pixels and nothing outside a texture's pixel data moved, and every catalog swap lies inside
 its sheet. It prints `VERIFIED` and exits 0, or names each failure and exits 1.
 
-## What the mod holds, and what covers what
+### The mod file
+
+    py -3.12 -I make_mod.py --romfs "<extracted romfs>" --write-mod ../../mods/switch/kirby-forgotten-land-xbox-prompts/mod.rlmod
+
+writes the repository's mod file from the game files (or `--base`, `--update` and `--keys` in place of `--romfs`):
+the archive part's four files with the SHA-256 of each unpacked (the version check), the eight animation edits
+(`exchange_strings`, one pair each, `count` 1) and the three private copies (`copy_texture` from the shared
+`BtnIconB^t`, each with the SHA-256 of the copy's picture as the game has it), and the texture part's glyph sheet
+with its six swaps; every edit and entry in the one group `A/B and X/Y` (the mod's README, "Groups"). It refuses if
+the layouts holding a private copy are not the three found on 1.1.0. The file is written in the repository's hand
+format (`tools/xbox-prompts/modfile.py`) and read back before it is kept. Run it again on a new version of the game
+and the hashes follow it.
+
+## What the built mod holds, and what covers what
 
     01004D300C5AE000/Kirby Xbox prompts/
       romfs/lyt/Cmn/BtnIcon/Parts.arc.cmp      the shared buttons
@@ -55,10 +68,12 @@ its sheet. It prints `VERIFIED` and exits 0, or names each failure and exits 1.
    scanning every layout, refuses loudly if a copy's layout or picture is not the shared one's, and says so if
    the layouts holding copies are not these three. No private B, X or Y copy exists on 1.1.0.
 3. **The glyph in running text** (`textures/catalog.json`): a prompt inside a line of text ("Press ⓐ") is a glyph
-   from a font sheet that no file holds whole, so it is swapped as a texture by RyuLinguine's texture
-   replacement. The entry is the prompt-swap spike's (RyuLinguine `feature/prompt-swap-spike`,
+   from sheet 0 of the button font `font/Region/STD/Ext-Operation.bffnt.cmp`, swapped as a texture by RyuLinguine's
+   texture replacement. The entry is the prompt-swap spike's (RyuLinguine `feature/prompt-swap-spike`,
    `src/Ryujinx/PromptSwaps.json`), in its schema: the BC4 1024x1024 sheet with hash `539DD0338ADC3F10` and its
-   six cell swaps. **That hash was recorded on version 1.0.0 and must be checked on 1.1.0 in the live test.**
+   six cell swaps. The mod file's texture part names the sheet's source (`GLYPH_SOURCE`: `offset:4`, `zstd`,
+   `bffnt:bntx`, `bntx:0`, `layer:0`); taken from the file, it hashes to `539DD0338ADC3F10` on 1.0.0 and on 1.1.0,
+   whose font file is the same (2026-11-29).
 
 The spike's other Kirby entry, "composed A to B" (a BC5 128x128 texture replaced whole), is **left out**: it is
 the A button picture as the GPU sees it, and parts 1 and 2 cover it in the files (the shared one by its
