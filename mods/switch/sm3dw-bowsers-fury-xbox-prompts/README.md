@@ -59,3 +59,15 @@ title (B) Back, then (A) Back; its pause menu (B) Back (A) OK, then (A) Back (B)
 Jump (B) / (A), Dash + (Y) / (X), then Jump (A) / (B), + (X) / (Y); the Action Guide's (Y) and hold (B), then (X)
 and hold (A); 3D World Select a character (A) OK, then (B) OK; the 1-1 bubble's red (A), then (B); its guides
 likewise.
+
+## Where the texture lives in the game file (`source`)
+
+The font sheet is the third layer of the BNTX inside `nintendo_NTLG_DB_002_Switch_50px.bffnt`, a member of the
+Yaz0-packed SARC `romfs/LocalizedData/UsEn/LayoutData/FontData.szs` (`yaz0`, `sarc:<member>`, `bffnt:bntx`,
+`bntx:0`, `layer:2`). Unswizzled there (block height 16 GOBs, as the BNTX says) and hashed as the core does, layer 2
+gave `A53E31EC1D75F11A` and layers 0 and 1 the recorded `577347D14A2BE1EF` and `087F0506DFBB8C11`: **confirmed**,
+in the 1.0.0 romfs the recording was made on.
+
+The 1.1.0 update replaces `FontData.szs` (943,937 bytes against 1.0.0's 943,480), and none of its layers hashes to
+these three: on 1.1.0 the sheet has other hashes, so the entry, and this source, fit 1.0.0 only until someone
+records on 1.1.0. Other languages have their own `FontData.szs` (`EuEn`, `JpJa` and others), not read.
