@@ -68,10 +68,12 @@ and the hashes follow it.
    scanning every layout, refuses loudly if a copy's layout or picture is not the shared one's, and says so if
    the layouts holding copies are not these three. No private B, X or Y copy exists on 1.1.0.
 3. **The glyph in running text** (`textures/catalog.json`): a prompt inside a line of text ("Press ⓐ") is a glyph
-   from a font sheet that no file holds whole, so it is swapped as a texture by RyuLinguine's texture
-   replacement. The entry is the prompt-swap spike's (RyuLinguine `feature/prompt-swap-spike`,
+   from sheet 0 of the button font `font/Region/STD/Ext-Operation.bffnt.cmp`, swapped as a texture by RyuLinguine's
+   texture replacement. The entry is the prompt-swap spike's (RyuLinguine `feature/prompt-swap-spike`,
    `src/Ryujinx/PromptSwaps.json`), in its schema: the BC4 1024x1024 sheet with hash `539DD0338ADC3F10` and its
-   six cell swaps. **That hash was recorded on version 1.0.0 and must be checked on 1.1.0 in the live test.**
+   six cell swaps. The mod file's texture part names the sheet's source (`GLYPH_SOURCE`: `offset:4`, `zstd`,
+   `bffnt:bntx`, `bntx:0`, `layer:0`); taken from the file, it hashes to `539DD0338ADC3F10` on 1.0.0 and on 1.1.0,
+   whose font file is the same (2026-11-29).
 
 The spike's other Kirby entry, "composed A to B" (a BC5 128x128 texture replaced whole), is **left out**: it is
 the A button picture as the GPU sees it, and parts 1 and 2 cover it in the files (the shared one by its

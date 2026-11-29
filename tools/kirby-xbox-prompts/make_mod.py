@@ -193,7 +193,7 @@ def transplant(original: bytes, names: list[str], shared: bytes, path: str) -> t
 
 
 # ---------------------------------------------------------------------------------------------------------
-# Part 3: the texture catalog, for the glyph sheet running text draws from (no file holds it whole)
+# Part 3: the texture catalog, for the glyph sheet running text draws from (a font's sheet, GLYPH_SOURCE)
 # ---------------------------------------------------------------------------------------------------------
 
 # The prompt-swap spike's entry (RyuLinguine, feature/prompt-swap-spike, src/Ryujinx/PromptSwaps.json), in
@@ -214,6 +214,13 @@ GLYPH_SHEET = {
         {'from': [489, 913, 96, 104], 'to': [613, 913]},
     ],
 }
+
+# Where the sheet lives in the game file: layer 0 (of 2) of the BNTX inside the button font Ext-Operation (a
+# 4-byte size, then a zstd frame; the BFFNT's TGLP: cells 122x117, 8 by 8, BC4 1024x1024, block height 16 GOBs).
+# Taken from the file and unswizzled with the BNTX's own block height, it hashes to 539DD0338ADC3F10, on 1.0.0 and
+# on 1.1.0 (the update does not change the file), 2026-11-29: so `confirmed`.
+GLYPH_SOURCE = {'file': 'romfs/font/Region/STD/Ext-Operation.bffnt.cmp',
+                'chain': ['offset:4', 'zstd', 'bffnt:bntx', 'bntx:0', 'layer:0'], 'confirmed': True}
 
 
 def catalog_json() -> str:
@@ -374,15 +381,15 @@ def verify(romfs: str, out: str) -> bool:
 # The repository's mod file
 # ---------------------------------------------------------------------------------------------------------
 
-# Every edit and the glyph sheet's entry in one group: the glyphs in running text have no source in the game file
-# (the sheet is filled as text needs it), so a core building from the game file builds none of it rather than icons
-# showing B while the text beside them still shows A (types/ryulinguine.mod/README.md, "Groups").
+# Every edit and the glyph sheet's entry in one group: a core builds all of it or none, never icons showing B while
+# the text beside them still shows A (types/ryulinguine.mod/README.md, "Groups").
 GROUP = 'A/B and X/Y'
 FILE_NAMES = {BTNICON: 'btnicon', 'lyt/Arena/Entry/Parts.arc.cmp': 'arena_entry',
               'lyt/Cmn/HeroPanel/Parts.arc.cmp': 'hero_panel', 'lyt/MgameBall/Game/Parts.arc.cmp': 'mgame_ball'}
 LABELS = {'arena_entry': 'Arena entry', 'hero_panel': 'Hero panel', 'mgame_ball': 'Ball minigame'}
 RECORDED_ON = ("Kirby and the Forgotten Land 1.1.0 for the files (the makers' tool tools/kirby-xbox-prompts, "
-               "2026-11-28); the glyph sheet's hash from 1.0.0 (the prompt-swap spike), not checked on 1.1.0")
+               "2026-11-28); the glyph sheet's hash from 1.0.0 (the prompt-swap spike), its source found and "
+               "hashed on 1.0.0 and 1.1.0 (2026-11-29)")
 
 
 def sha256(data: bytes) -> str:
@@ -391,7 +398,7 @@ def sha256(data: bytes) -> str:
 
 def mod_file(romfs: str) -> dict:
     """The mod file for this game, as the core builds it: the archive part read from these game files (the
-    files' SHA-256 before any edit, and the private copies found), the texture part from GLYPH_SHEET."""
+    files' SHA-256 before any edit, and the private copies found), the texture part from GLYPH_SHEET and GLYPH_SOURCE."""
     private = find_private_copies(romfs)
     if private != EXPECTED_PRIVATE:
         raise SystemExit(f'The layouts holding a private button picture are not those found on Kirby 1.1.0: '
@@ -421,7 +428,8 @@ def mod_file(romfs: str) -> dict:
     texture_part = {
         'textures': {'glyph_sheet': {'hash': GLYPH_SHEET['hash'], 'format': GLYPH_SHEET['format'],
                                      'width': GLYPH_SHEET['width'], 'height': GLYPH_SHEET['height'],
-                                     'shows': 'the font sheet running text draws button glyphs from; no file of the game holds it whole'}},
+                                     'source': GLYPH_SOURCE,
+                                     'shows': "the button font's glyph sheet (Ext-Operation, sheet 0) running text draws button glyphs from"}},
         'entries': [{'group': GROUP, 'name': 'button glyphs in running text, A/B and X/Y exchanged', 'texture': 'glyph_sheet',
                      'swaps': GLYPH_SHEET['swaps']}],
     }

@@ -6,10 +6,10 @@
       "game": "Kirby and the Forgotten Land",
       "title_id": "01004D300C5AE000",
       "mod": "Kirby Xbox prompts",
-      "recorded_on": "Kirby and the Forgotten Land 1.1.0 for the files (the makers' tool tools/kirby-xbox-prompts, 2026-11-28); the glyph sheet's hash from 1.0.0 (the prompt-swap spike), not checked on 1.1.0",
+      "recorded_on": "Kirby and the Forgotten Land 1.1.0 for the files (the makers' tool tools/kirby-xbox-prompts, 2026-11-28); the glyph sheet's hash from 1.0.0 (the prompt-swap spike), its source found and hashed on 1.0.0 and 1.1.0 (2026-11-29)",
       "texture_recipe": {
         "textures": {
-          "glyph_sheet": { "hash": "539DD0338ADC3F10", "format": "Bc4Unorm", "width": 1024, "height": 1024, "shows": "the font sheet running text draws button glyphs from; no file of the game holds it whole" }
+          "glyph_sheet": { "hash": "539DD0338ADC3F10", "format": "Bc4Unorm", "width": 1024, "height": 1024, "source": { "file": "romfs/font/Region/STD/Ext-Operation.bffnt.cmp", "chain": ["offset:4", "zstd", "bffnt:bntx", "bntx:0", "layer:0"], "confirmed": true }, "shows": "the button font's glyph sheet (Ext-Operation, sheet 0) running text draws button glyphs from" }
         },
         "entries": [
           { "group": "A/B and X/Y", "name": "button glyphs in running text, A/B and X/Y exchanged", "texture": "glyph_sheet", "swaps": [{ "from": [244, 793, 96, 104], "to": [367, 793] }, { "from": [0, 797, 96, 104], "to": [121, 797] }, { "from": [489, 793, 96, 104], "to": [613, 793] }, { "from": [244, 913, 96, 104], "to": [367, 913] }, { "from": [736, 915, 96, 104], "to": [859, 915] }, { "from": [489, 913, 96, 104], "to": [613, 913] }] }
