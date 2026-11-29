@@ -1,0 +1,26 @@
+{
+  "spec": 1,
+  "name": "Xbox prompts",
+  "description": "Shows the A, B, X and Y button pictures where an Xbox controller has them: the buttons in the game's text and its button icons.",
+  "games": [
+    {
+      "id": "0100DCA0064A6000",
+      "name": "Luigi's Mansion 3",
+      "versions": [
+        "1.4.0"
+      ]
+    }
+  ],
+  "format": {
+    "id": "ryulinguine.texture-recipe",
+    "version": 1
+  },
+  "kinds": [
+    "textures"
+  ],
+  "revision": 1,
+  "affects_play": false,
+  "authors": [
+    "Linguine Launcher"
+  ]
+}

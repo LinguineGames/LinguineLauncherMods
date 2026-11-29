@@ -1,0 +1,26 @@
+{
+  "spec": 1,
+  "name": "Xbox prompts",
+  "description": "Shows the A, B, X and Y button pictures where an Xbox controller has them, in both games: every prompt the game writes with its button font.",
+  "games": [
+    {
+      "id": "010028600EBDA000",
+      "name": "Super Mario 3D World + Bowser's Fury",
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "format": {
+    "id": "ryulinguine.texture-recipe",
+    "version": 1
+  },
+  "kinds": [
+    "textures"
+  ],
+  "revision": 1,
+  "affects_play": false,
+  "authors": [
+    "Linguine Launcher"
+  ]
+}

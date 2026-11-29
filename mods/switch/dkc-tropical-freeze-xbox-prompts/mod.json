@@ -1,0 +1,26 @@
+{
+  "spec": 1,
+  "name": "Xbox prompts",
+  "description": "Shows the A, B, X and Y button pictures where an Xbox controller has them: the prompts in every style the game draws, and the letters on the controls pages' controller pictures.",
+  "games": [
+    {
+      "id": "0100C1F0051B6000",
+      "name": "Donkey Kong Country: Tropical Freeze",
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "format": {
+    "id": "ryulinguine.texture-recipe",
+    "version": 1
+  },
+  "kinds": [
+    "textures"
+  ],
+  "revision": 1,
+  "affects_play": false,
+  "authors": [
+    "Linguine Launcher"
+  ]
+}

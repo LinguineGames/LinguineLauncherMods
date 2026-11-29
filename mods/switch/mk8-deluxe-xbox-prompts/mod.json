@@ -1,0 +1,26 @@
+{
+  "spec": 1,
+  "name": "Xbox prompts",
+  "description": "Shows the A, B, X and Y button pictures where an Xbox controller has them: the prompts, the pause menu's Accelerate and its controller picture, and the buttons in the game's messages.",
+  "games": [
+    {
+      "id": "0100152000022000",
+      "name": "Mario Kart 8 Deluxe",
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "format": {
+    "id": "ryulinguine.texture-recipe",
+    "version": 1
+  },
+  "kinds": [
+    "textures"
+  ],
+  "revision": 1,
+  "affects_play": false,
+  "authors": [
+    "Linguine Launcher"
+  ]
+}

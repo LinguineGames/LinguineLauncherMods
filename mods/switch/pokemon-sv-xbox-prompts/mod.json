@@ -1,0 +1,33 @@
+{
+  "spec": 1,
+  "name": "Xbox prompts",
+  "description": "Shows the A, B, X and Y button pictures where an Xbox controller has them: the prompts in each style found and the title screen's Press A.",
+  "games": [
+    {
+      "id": "01008F6008C5E000",
+      "name": "Pokémon Violet",
+      "versions": [
+        "4.0.0"
+      ]
+    },
+    {
+      "id": "0100A3D008C5C000",
+      "name": "Pokémon Scarlet",
+      "versions": [
+        "4.0.0"
+      ]
+    }
+  ],
+  "format": {
+    "id": "ryulinguine.texture-recipe",
+    "version": 1
+  },
+  "kinds": [
+    "textures"
+  ],
+  "revision": 1,
+  "affects_play": false,
+  "authors": [
+    "Linguine Launcher"
+  ]
+}

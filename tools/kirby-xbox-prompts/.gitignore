@@ -1,0 +1,12 @@
+# Never commit anything made from the game: an extracted romfs, a built mod, or scratch.
+.pylib/
+__pycache__/
+romfs-reader/bin/
+romfs-reader/obj/
+work/
+out/
+romfs/
+Kirby Xbox prompts/
+# A built mod written inside the tool's folder: <title id>/<mod>/ (romfs/, textures/catalog.json).
+[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]/
+catalog.json

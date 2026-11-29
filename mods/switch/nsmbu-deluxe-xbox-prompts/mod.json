@@ -1,0 +1,26 @@
+{
+  "spec": 1,
+  "name": "Xbox prompts",
+  "description": "Shows the A, B, X and Y button pictures where an Xbox controller has them, in both games: the prompts, the Button Settings pages and the buttons in the game's messages.",
+  "games": [
+    {
+      "id": "0100EA80032EA000",
+      "name": "New Super Mario Bros. U Deluxe",
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "format": {
+    "id": "ryulinguine.texture-recipe",
+    "version": 1
+  },
+  "kinds": [
+    "textures"
+  ],
+  "revision": 1,
+  "affects_play": false,
+  "authors": [
+    "Linguine Launcher"
+  ]
+}

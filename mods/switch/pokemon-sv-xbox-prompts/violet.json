@@ -1,0 +1,51 @@
+{
+  "game": "Pokémon Violet",
+  "title_id": "01008F6008C5E000",
+  "mod": "Violet Xbox prompts",
+  "recorded_on": "Pokémon Violet 4.0.0 (base v0 with the 4.0.0 update), English, RyuLinguine 1.5.88 (b730ec57), 2026-11-14",
+  "textures": {
+    "a_small": { "hash": "C8F20C35A8D2D2AD", "format": "Bc4Unorm", "width": 32, "height": 32, "shows": "the A button: a white disc with the A cut out (button bars, menus, dialog boxes)" },
+    "b_small": { "hash": "8C545E103DFA09BC", "format": "Bc4Unorm", "width": 32, "height": 32, "shows": "the B button, the same style (Back on every page)" },
+    "y_small": { "hash": "2F89497931BC10F4", "format": "Bc4Unorm", "width": 32, "height": 32, "shows": "the Y button, the same style (Options: Restore Defaults)" },
+    "x_small": { "hash": "4869FAA720900F03", "format": "Bc4Unorm", "width": 32, "height": 32, "shows": "the X button, the same style (Pokémon summary: X Change Nickname)" },
+    "a_medium": { "hash": "6FD26923FB1C067C", "format": "Bc4Unorm", "width": 40, "height": 40, "shows": "the A button, 40x40, same disc-with-cut-letter style (summary, Moves and Stats: A Change Moves)" },
+    "b_medium": { "hash": null, "format": "Bc4Unorm", "width": 40, "height": 40, "shows": "the B button at 40x40: never recorded" },
+    "a_large": { "hash": "91EA5AE2851E9631", "format": "Bc5Unorm", "width": 52, "height": 70, "shows": "the A button, a tinted two-channel style: disc in G, dark letter in R, tinted by the game (seen as Y on orange and yellow pills); where the A is drawn was not seen" },
+    "b_large": { "hash": null, "format": "Bc5Unorm", "width": 52, "height": 70, "shows": "the B button in that style: never recorded" },
+    "y_large": { "hash": "E86AA26AABFE6009", "format": "Bc5Unorm", "width": 52, "height": 70, "shows": "the Y button in that style (Rotom Phone: the orange Y exit pill; field quest banner: Y Check; battle: Y Check Status / Move Info)" },
+    "x_large": { "hash": null, "format": "Bc5Unorm", "width": 52, "height": 70, "shows": "the X button in that style: never recorded" },
+    "title": { "hash": "941A1BB0CE8D2241", "format": "Bc5Unorm", "width": 450, "height": 80, "shows": "the title screen's PRESS (A) BUTTON: letters in R, the same with a glow in G" }
+  },
+  "entries": [
+    { "group": "A/B, small buttons", "name": "the A button (small) shown as B", "texture": "a_small", "replace_with": "b_small" },
+    { "group": "A/B, small buttons", "name": "the B button (small) shown as A", "texture": "b_small", "replace_with": "a_small" },
+
+    {
+      "group": "title screen",
+      "name": "PRESS (A) BUTTON shown with B",
+      "texture": "title",
+      "draw": [
+        { "letter": { "channel": 0, "rect": [171, 10, 60, 60], "mask": "holes" }, "from": { "texture": "title", "channel": 0, "rect": [249, 24, 25, 33], "mask": "bright" } },
+        { "letter": { "channel": 1, "rect": [171, 10, 60, 60], "mask": "holes" }, "from": { "texture": "title", "channel": 0, "rect": [249, 24, 25, 33], "mask": "bright" } }
+      ]
+    },
+
+    { "group": "X/Y, small buttons", "name": "the Y button (small) shown as X", "texture": "y_small", "replace_with": "x_small" },
+    { "group": "X/Y, small buttons", "name": "the X button (small) shown as Y", "texture": "x_small", "replace_with": "y_small" },
+
+    { "group": "A/B, 40x40 buttons", "name": "the A button (40x40) shown as B", "texture": "a_medium",
+      "unpaired_ok": "no 40x40 B was ever loaded; left alone, the summary shows this A beside the small B drawn as A",
+      "draw": [ { "letter": { "channel": 0, "rect": [1, 1, 38, 38], "mask": "holes" }, "from": { "texture": "b_small", "channel": 0, "rect": [1, 1, 30, 30], "mask": "holes" } } ] },
+    { "group": "A/B, 40x40 buttons", "name": "the B button (40x40) shown as A", "texture": "b_medium", "replace_with": "a_medium" },
+
+    { "group": "A/B, large buttons", "name": "the A button (large) shown as B", "texture": "a_large",
+      "unpaired_ok": "no B in this style was ever loaded; left alone, an A here would sit beside small Bs drawn as A",
+      "draw": [ { "letter": { "channel": 0, "rect": [0, 0, 52, 70], "mask": "dark" }, "from": { "texture": "b_small", "channel": 0, "rect": [1, 1, 30, 30], "mask": "holes" } } ] },
+    { "group": "A/B, large buttons", "name": "the B button (large) shown as A", "texture": "b_large", "replace_with": "a_large" },
+
+    { "group": "X/Y, large buttons", "name": "the Y button (large) shown as X", "texture": "y_large",
+      "unpaired_ok": "no X in this style was ever loaded; left alone, the Rotom Phone shows this Y beside the small X drawn as Y",
+      "draw": [ { "letter": { "channel": 0, "rect": [0, 0, 52, 70], "mask": "dark" }, "from": { "texture": "y_large", "channel": 0, "rect": [0, 0, 52, 70], "mask": "dark", "transform": "mirror_top" } } ] },
+    { "group": "X/Y, large buttons", "name": "the X button (large) shown as Y", "texture": "x_large", "replace_with": "y_large" }
+  ]
+}

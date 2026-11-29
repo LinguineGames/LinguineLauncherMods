@@ -1,0 +1,11 @@
+<Project>
+  <!--
+    Stops MSBuild's upward search here, so this small reader never takes a Directory.Build.props from a folder
+    above it (warnings as errors, central package versions, other analyzers). It is in no solution and is built
+    only by the tool beside it.
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps>
+  </PropertyGroup>
+</Project>

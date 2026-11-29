@@ -1,0 +1,68 @@
+# The list of mods, made on every push to main (spec/README.md, "The list of mods" and "Branch access";
+# docs/branch-access.md): the check runs over everything and, only if nothing fails, the list is written and committed
+# to the branch mods-list as an ordinary new commit (never a force push). Where anything fails, nothing is published
+# and the last list stays. Only this job is given the deploy key (the secret MODS_LIST_DEPLOY_KEY), the one actor
+# allowed to write mods-list.
+name: publish
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-mods-list
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the check's packages
+        run: python -m pip install --disable-pip-version-check -r tools/requirements-check.txt
+      - name: Check everything and make the list (fails, publishing nothing, on any failure)
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=()
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            base=(--base "$BEFORE")
+          fi
+          python -I tools/check "${base[@]}" --list "$RUNNER_TEMP/mods-list.json.gz" --commit "$GITHUB_SHA"
+      - name: Commit the list to mods-list
+        env:
+          DEPLOY_KEY: ${{ secrets.MODS_LIST_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEPLOY_KEY" ]; then echo "The secret MODS_LIST_DEPLOY_KEY is not set: nothing published." >&2; exit 1; fi
+          key="$RUNNER_TEMP/deploy_key"
+          printf '%s\n' "$DEPLOY_KEY" > "$key"
+          chmod 600 "$key"
+          trap 'rm -f "$key"' EXIT
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts"
+          # GitHub's published SSH host key (docs.github.com, "GitHub's SSH key fingerprints"), not one fetched here.
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$RUNNER_TEMP/known_hosts"
+          remote="git@github.com:${GITHUB_REPOSITORY}.git"
+          work="$RUNNER_TEMP/mods-list"
+          if git ls-remote --exit-code --heads "$remote" mods-list > /dev/null; then
+            git clone --quiet --single-branch --branch mods-list --depth 1 "$remote" "$work"
+          else
+            git init --quiet -b mods-list "$work"
+            git -C "$work" remote add origin "$remote"
+          fi
+          cp "$RUNNER_TEMP/mods-list.json.gz" "$work/mods-list.json.gz"
+          cd "$work"
+          git add mods-list.json.gz
+          if git diff --cached --quiet; then echo "The list is unchanged."; exit 0; fi
+          git -c user.name="mods-list publisher" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "The list of mods from ${GITHUB_SHA}"
+          git push origin HEAD:mods-list

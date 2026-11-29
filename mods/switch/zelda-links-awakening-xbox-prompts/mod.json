@@ -1,0 +1,26 @@
+{
+  "spec": 1,
+  "name": "Xbox prompts",
+  "description": "Shows the A, B, X and Y button pictures where an Xbox controller has them: the buttons in the game's text, the X and Y item slots, the action prompt and the handheld picture.",
+  "games": [
+    {
+      "id": "01006BB00C6F0000",
+      "name": "The Legend of Zelda: Link's Awakening",
+      "versions": [
+        "1.0.1"
+      ]
+    }
+  ],
+  "format": {
+    "id": "ryulinguine.texture-recipe",
+    "version": 1
+  },
+  "kinds": [
+    "textures"
+  ],
+  "revision": 1,
+  "affects_play": false,
+  "authors": [
+    "Linguine Launcher"
+  ]
+}

@@ -1,0 +1,13 @@
+# Never commit anything made from a game: a recording, a built mod, a preview, or scratch.
+.pylib/
+__pycache__/
+recording/
+recordings/
+out/
+built/
+preview/
+*.bin
+*.png
+# A built mod written inside the tool's folder: <title id>/<mod>/textures/catalog.json and its files.
+[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]/
+catalog.json

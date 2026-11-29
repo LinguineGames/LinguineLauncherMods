@@ -1,0 +1,29 @@
+# The check on every pull request (spec/README.md, "Checking, before a merge" and "Branch access";
+# docs/branch-access.md). A failure blocks the merge; warnings show in the log. Runs on pull_request, never
+# pull_request_target, with a read-only token, so a fork's pull request runs no code with write access and never
+# sees the deploy key.
+name: check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the check's packages
+        run: python -m pip install --disable-pip-version-check -r tools/requirements-check.txt
+      - name: Unit tests of the check
+        run: python -I -m unittest discover -s tools/check/tests -t tools/check/tests
+      - name: Check every mod, compared with main
+        run: python -I tools/check --base "${{ github.event.pull_request.base.sha }}"

@@ -1,0 +1,16 @@
+# Never commit game data: a recording, an extracted file, a built mod, a preview, keys, or scratch. Each tool's
+# folder has its own .gitignore too. The one picture of a game this repository holds is each mod's thumbnail
+# (mods/<system id>/<mod id>/thumbnail.png or .jpg), added by path.
+__pycache__/
+.pylib/
+*.pyc
+recording/
+recordings/
+built/
+preview/
+scratch/
+*.keys
+*.nsp
+*.xci
+*.nca
+mods-list.json.gz
