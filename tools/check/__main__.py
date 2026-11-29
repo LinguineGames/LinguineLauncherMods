@@ -9,8 +9,8 @@
 
 Writes each finding as "FAIL <file>[:<line>]: ..." or "WARN ...", and exits 1 on any failure, 0 otherwise. Warnings
 never fail. The rules are spec/README.md's, "Checking, before a merge"; the README
-says them in short. The format's own check (spec/known.json) needs its tool's Python packages (numpy, scipy, Pillow
-for ryulinguine.texture-recipe): installed in the tool's .pylib, or in the Python that runs this.
+says them in short. Each type's own check (spec/known.json) needs its tool's Python packages (numpy, scipy, Pillow
+for ryulinguine.mod): installed in the tool's .pylib, or in the Python that runs this.
 """
 import argparse
 import os

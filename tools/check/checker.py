@@ -3,7 +3,7 @@ list of mods made from what it finds ("The list of mods"). Run through tools/che
 tools/check/tests call these functions directly.
 
 Every rule the spec says fails, fails here; every rule it says warns, warns. Nothing is fetched and nothing is run
-but the format's own check named in spec/known.json, with this Python.
+but each type's own check named in spec/known.json, with this Python.
 """
 import datetime
 import gzip
@@ -29,7 +29,9 @@ FILE_MOST = 1 * MB
 MOD_MOST = 4 * MB
 LIST_MOST_COMPRESSED = 2 * MB
 LIST_MOST_READ = 16 * MB
-FORMAT_CHECK_SECONDS = 600
+TYPE_CHECK_SECONDS = 600
+MOD_FILE_STEM = "mod."
+EXTENSION = re.compile(r"^[a-z0-9]{1,10}$")
 
 # PNG chunks a thumbnail may hold: the picture and how its colours are meant. Anything else is metadata (text, EXIF,
 # time), animation (acTL) or something a picture's reader need not read.
@@ -376,27 +378,28 @@ class Base:
         return value if isinstance(value, int) and not isinstance(value, bool) else None
 
 
-def run_format_check(root, fmt, folder, games):
-    """The format's own check (spec/known.json's "check"), run with this Python: its JSON answer, or a message."""
-    script = os.path.join(root, *fmt["check"].split("/"))
+def run_type_check(root, kind, path, games):
+    """A type's own check (spec/known.json's "check"), run with this Python on the mod file: its JSON answer, or a
+    message."""
+    script = os.path.join(root, *kind["check"].split("/"))
     if not os.path.isfile(script):
-        return None, f"the format's check {fmt['check']} is not in the repository"
-    args = [sys.executable, "-I", script, folder]
+        return None, f"the type's check {kind['check']} is not in the repository"
+    args = [sys.executable, "-I", script, path]
     for game in games:
         args += ["--game", game]
     try:
-        done = subprocess.run(args, capture_output=True, timeout=FORMAT_CHECK_SECONDS)
+        done = subprocess.run(args, capture_output=True, timeout=TYPE_CHECK_SECONDS)
     except subprocess.TimeoutExpired:
-        return None, f"the format's check {fmt['check']} took longer than {FORMAT_CHECK_SECONDS} s"
+        return None, f"the type's check {kind['check']} took longer than {TYPE_CHECK_SECONDS} s"
     if done.returncode != 0:
         tail = done.stderr.decode("utf-8", "replace").strip().splitlines()[-3:]
-        return None, f"the format's check {fmt['check']} could not run: " + " / ".join(tail)
+        return None, f"the type's check {kind['check']} could not run: " + " / ".join(tail)
     try:
         answer = json.loads(done.stdout.decode("utf-8"))
         assert isinstance(answer.get("failures"), list) and isinstance(answer.get("games"), dict)
         return answer, None
     except (ValueError, AssertionError, AttributeError):
-        return None, f"the format's check {fmt['check']} gave no answer this check reads"
+        return None, f"the type's check {kind['check']} gave no answer this check reads"
 
 
 def check_mod(root, mod, known, schema, report, base=None):
@@ -457,59 +460,87 @@ def check_mod(root, mod, known, schema, report, base=None):
         if isinstance(game.get("versions"), list) and not game["versions"]:
             report.warn(f"{mod}/mod.json", f"games[{i}] ({game.get('name')}): no versions checked")
 
-    fmt = None
-    form = data.get("format") if isinstance(data.get("format"), dict) else {}
-    if isinstance(form.get("id"), str):
-        fmt = known["formats"].get(form["id"])
-        if fmt is None:
-            report.fail(f"{mod}/mod.json", f"format.id \"{form['id']}\" is not in spec/known.json", line_of(path, "format"))
-        elif form.get("version") not in fmt["versions"]:
-            report.fail(f"{mod}/mod.json", f"format.version {form.get('version')} is not one spec/known.json lists "
-                        f"for {form['id']} ({fmt['versions']})", line_of(path, "version"))
-            fmt = None
-    if fmt is not None:
-        entry["core_family"] = fmt["core_family"]
-        for kind in data.get("kinds", []) if isinstance(data.get("kinds"), list) else []:
-            if kind not in fmt["kinds"]:
-                report.fail(f"{mod}/mod.json", f"kind \"{kind}\" is not among {form['id']}'s kinds "
-                            f"({', '.join(sorted(fmt['kinds']))})", line_of(path, "kinds"))
-        allowed = re.compile(fmt["files"])
-        recipe_files = []
+    # The types: each in known.json at a version it lists, none twice, all naming one extension for the mod file.
+    listed = data.get("types") if isinstance(data.get("types"), list) else []
+    kinds_known, extensions, checks, seen_types = set(), [], [], set()
+    types_ok = bool(listed)
+    for i, item in enumerate(listed):
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str):
+            types_ok = False
+            continue
+        if item["id"] in seen_types:
+            report.fail(f"{mod}/mod.json", f"types[{i}].id \"{item['id']}\" is listed twice", line_of(path, "types"))
+            types_ok = False
+            continue
+        seen_types.add(item["id"])
+        kind = known["types"].get(item["id"])
+        if kind is None:
+            report.fail(f"{mod}/mod.json", f"types[{i}].id \"{item['id']}\" is not in spec/known.json", line_of(path, "types"))
+            types_ok = False
+            continue
+        if item.get("version") not in kind["versions"]:
+            report.fail(f"{mod}/mod.json", f"types[{i}].version {item.get('version')} is not one spec/known.json lists "
+                        f"for {item['id']} ({kind['versions']})", line_of(path, "version"))
+            types_ok = False
+            continue
+        if not isinstance(kind.get("extension"), str) or not EXTENSION.match(kind["extension"]) or kind["extension"] == "json":
+            report.fail("spec/known.json", f"{item['id']}'s extension {kind.get('extension')!r} is not 1 to 10 lowercase "
+                        "letters and digits other than json")
+            types_ok = False
+            continue
+        kinds_known |= set(kind["kinds"])
+        if kind["extension"] not in extensions:
+            extensions.append(kind["extension"])
+        if kind["check"] not in [c["check"] for c in checks]:
+            checks.append(kind)
+    if len(extensions) > 1:
+        report.fail(f"{mod}/mod.json", f"its types name different extensions for the mod file ({', '.join(extensions)}): "
+                    "every type a mod lists names the same one", line_of(path, "types"))
+        types_ok = False
+    entry["file"] = None
+    if types_ok:
+        for kind_id in data.get("kinds", []) if isinstance(data.get("kinds"), list) else []:
+            if kind_id not in kinds_known:
+                report.fail(f"{mod}/mod.json", f"kind \"{kind_id}\" is not among its types' kinds "
+                            f"({', '.join(sorted(kinds_known))})", line_of(path, "kinds"))
+        file_name = MOD_FILE_STEM + extensions[0]
         for name in names:
-            if name in ("mod.json", "README.md") or name in THUMBNAIL_NAMES or os.path.isdir(os.path.join(folder, name)):
+            if name in ("mod.json", "README.md", file_name) or name in THUMBNAIL_NAMES or os.path.isdir(os.path.join(folder, name)):
                 continue
-            if allowed.match(name):
-                recipe_files.append(name)
-            else:
-                report.fail(f"{mod}/{name}", f"is not a file this mod may hold: mod.json, README.md, its thumbnail, "
-                            f"or a file {form['id']} allows ({fmt['files']})")
-        entry["files"] = recipe_files
-        ids = [g["id"] for g in games if isinstance(g, dict) and isinstance(g.get("id"), str)]
-        answer, problem = run_format_check(root, fmt, folder, ids)
-        if problem:
-            report.fail(mod, problem)
+            report.fail(f"{mod}/{name}", f"is not a file this mod may hold: mod.json, {file_name} (the mod file its types "
+                        "name), its thumbnail and README.md, nothing else")
+        if file_name not in names:
+            report.fail(mod, f"has no mod file: {file_name}, the one file its types ({', '.join(t['id'] for t in listed if isinstance(t, dict))}) build from")
         else:
-            for item in answer["failures"]:
-                report.fail(f"{mod}/{item.get('file', '.')}".rstrip("/."), f"the format's check: {item.get('message')}")
-            for item in answer.get("warnings", []):
-                report.warn(f"{mod}/{item.get('file', '.')}".rstrip("/."), f"the format's check: {item.get('message')}")
-            entry["buildable"] = {}
-            for i, game in enumerate(games):
-                if not isinstance(game, dict):
+            entry["file"] = file_name
+            ids = [g["id"] for g in games if isinstance(g, dict) and isinstance(g.get("id"), str)]
+            for number, kind in enumerate(checks):
+                answer, problem = run_type_check(root, kind, os.path.join(folder, file_name), ids)
+                if problem:
+                    report.fail(f"{mod}/{file_name}", problem)
                     continue
-                state = answer["games"].get(str(game.get("id")).upper())
-                if not state:
-                    continue
-                entry["buildable"][game["id"]] = state["buildable"]
-                left = state.get("groups_without_source", [])
-                if state["buildable"] == "none":
-                    report.warn(f"{mod}/mod.json", f"games[{i}] ({game.get('name')}): no part of the recipe has a source "
-                                "in the game file, so it is hidden in the launcher until sources are added")
-                elif state["buildable"] == "part":
-                    report.warn(f"{mod}/mod.json", f"games[{i}] ({game.get('name')}): built in part; these groups have no "
-                                f"source in the game file: {', '.join(left)}")
-    else:
-        entry["files"] = []
+                for item in answer["failures"]:
+                    report.fail(f"{mod}/{item.get('file', '.')}".rstrip("/."), f"the type's check: {item.get('message')}")
+                for item in answer.get("warnings", []):
+                    report.warn(f"{mod}/{item.get('file', '.')}".rstrip("/."), f"the type's check: {item.get('message')}")
+                if number:
+                    continue  # whether it can be built: the first type's answer, the one a launcher prefers
+                entry["buildable"] = {}
+                for i, game in enumerate(games):
+                    if not isinstance(game, dict):
+                        continue
+                    state = answer["games"].get(str(game.get("id")).upper())
+                    if not state:
+                        continue
+                    entry["buildable"][game["id"]] = state["buildable"]
+                    left = state.get("groups_without_source", [])
+                    if state["buildable"] == "none":
+                        report.warn(f"{mod}/mod.json", f"games[{i}] ({game.get('name')}): no group of the mod file can be built "
+                                    "from the game file (each has a texture with no source), so it is hidden in the "
+                                    "launcher until sources are added")
+                    elif state["buildable"] == "part":
+                        report.warn(f"{mod}/mod.json", f"games[{i}] ({game.get('name')}): built in part; these groups have no "
+                                    f"source in the game file: {', '.join(left)}")
 
     if not thumbs:
         buildable = entry.get("buildable") or {}
@@ -591,8 +622,9 @@ def check_tree(root, report, base=None, only=None):
 
 
 def check_files(root, report, prefixes=None):
-    """Sizes everywhere, binary files anywhere but the thumbnails, and each mod's folder in all."""
-    thumbnail = re.compile(r"^mods/[^/]+/[^/]+/thumbnail\.(png|jpg)$")
+    """Sizes everywhere, binary files anywhere but the thumbnails and the mod files (a type's check reads its own
+    file, and keeps game data out of it), and each mod's folder in all."""
+    thumbnail = re.compile(r"^mods/[^/]+/[^/]+/(thumbnail\.(png|jpg)|mod\.(?!json$)[a-z0-9]{1,10})$")
     per_mod = {}
     for name in repository_files(root):
         if prefixes is not None and not any(name.startswith(p) for p in prefixes):
@@ -602,7 +634,8 @@ def check_files(root, report, prefixes=None):
         if len(data) > FILE_MOST:
             report.fail(name, f"is {len(data)} bytes, over the 1 MB a file may be")
         if not thumbnail.match(name) and is_binary(data):
-            report.fail(name, "is not a text file (a NUL byte or invalid UTF-8): the only pictures here are the mods' thumbnails")
+            report.fail(name, "is not a text file (a NUL byte or invalid UTF-8): the only files here that may be are the mods' "
+                        "thumbnails and mod files")
         parts = name.split("/")
         if len(parts) >= 4 and parts[0] == "mods":
             key = "/".join(parts[:3])
@@ -630,17 +663,16 @@ def make_list(root, report, commit, made=None):
                 "description": data["description"]}
         item["games"] = [{"id": g["id"], "name": g["name"], "versions": g["versions"],
                           "buildable": entry.get("buildable", {}).get(g["id"], "none")} for g in data["games"]]
-        item["format"] = data["format"]
-        item["core_family"] = entry["core_family"]
+        item["types"] = data["types"]
         item["kinds"] = data["kinds"]
         item["revision"] = data["revision"]
         item["affects_play"] = data.get("affects_play", True)
         if "authors" in data:
             item["authors"] = data["authors"]
+        item["file"] = file_entry(root, f"{entry['folder']}/{entry['file']}")
         item["thumbnail"] = file_entry(root, f"{entry['folder']}/{entry['thumbnail']}") if entry["thumbnail"] else None
         if os.path.isfile(os.path.join(root, *entry["folder"].split("/"), "README.md")):
             item["readme"] = file_entry(root, f"{entry['folder']}/README.md")
-        item["files"] = [file_entry(root, f"{entry['folder']}/{n}") for n in sorted(entry["files"])]
         prefix = entry["folder"]
         item["warnings"] = [(f.file[len(prefix) + 1:] + ": " if f.file.startswith(prefix + "/") else "") + f.message
                             for f in report.warnings if f.file == prefix or f.file.startswith(prefix + "/")]
