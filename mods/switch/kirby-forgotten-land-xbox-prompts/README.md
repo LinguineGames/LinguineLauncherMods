@@ -9,7 +9,8 @@ Shows the button prompts as an Xbox pad has them: the Switch's A (right) is draw
 and Y (left) as X.
 
 Every part is one group (below), and every part has its source in the game file, so a core builds the whole mod
-from the player's game (built 2026-11-29 from 1.1.0: 1 group, 5 files). No thumbnail yet.
+from the player's game (built 2026-11-29 from 1.1.0: 1 group, 5 files). The thumbnail is the
+game's Control Settings page with the mod on (the core-built mod on 1.1.0, 2026-11-29).
 
 ## What the mod file holds
 
