@@ -21,13 +21,13 @@
   "types": [
     {
       "id": "ryulinguine.mod",
-      "version": 1
+      "version": 2
     }
   ],
   "kinds": [
     "textures"
   ],
-  "revision": 4,
+  "revision": 5,
   "affects_play": false,
   "authors": [
     "Linguine Launcher"
