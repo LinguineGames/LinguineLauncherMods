@@ -68,7 +68,11 @@ Checked and left alone: L, R, ZL, ZR, +, -, the stick icons, the amiibo page's J
   style; the System page's B icon (game file) is laid with the A.
 - **The handheld picture's Joy-Con**: its four letters exchanged in place (right B, bottom A, top Y, left X), found
   above the grey disc with the new `threshold` (190: the disc itself is above 128).
-- All of it one group: built together or not at all.
+- **Groups**: the font, the slot labels, the action prompt's and System page's A, the B icon and the handheld
+  picture are one group, built together or not at all; the X/Y icons and the greyed X/Y are a group each. All three
+  have a source in the game file, so a core building from it builds all three; the X/Y ones are not confirmed
+  (below). Were one of them to be refused (its texture not as the mod file says), the System page would show the X
+  icon beside the handheld picture's Y for the same button: then they belong in the first group.
 
 In the game, mod off then on (shots in the session scratchpad):
 

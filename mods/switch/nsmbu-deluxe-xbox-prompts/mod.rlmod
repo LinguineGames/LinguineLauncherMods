@@ -11,8 +11,6 @@
         "textures": {
           "prompt_a": {"hash": "37799B3D4E549200", "format": "R8G8Unorm", "width": 84, "height": 84, "shows": "the A button of the prompts (KeyPictA; red channel: ring and letter, green: the disc): (A) Confirm on Choose a character", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/PaKeyAssign.Nin_NX_NVN.szs", "yaz0", "sarc:PaKeyAssign.arc", "sarc:timg/__Combined.bntx", "bntx:KeyPictA_00^f"], "confirmed": true}},
           "prompt_b": {"hash": "8F3502CD65EAACD9", "format": "R8G8Unorm", "width": 84, "height": 84, "shows": "the B button of the prompts, the same style (KeyPictB): the back corner's (B) on every menu", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/PaKeyAssign.Nin_NX_NVN.szs", "yaz0", "sarc:PaKeyAssign.arc", "sarc:timg/__Combined.bntx", "bntx:KeyPictB_00^f"], "confirmed": true}},
-          "prompt_x": {"hash": null, "format": "R8G8Unorm", "width": 84, "height": 84, "shows": "the X button in the prompts' style: the game file has no KeyPictX beside KeyPictA and KeyPictB (PaKeyAssign), so none is expected"},
-          "prompt_y": {"hash": null, "format": "R8G8Unorm", "width": 84, "height": 84, "shows": "the Y button in the prompts' style: likewise not in the game file"},
           "command_a": {"hash": "292612F5B80B7DE6", "format": "Bc5Unorm", "width": 84, "height": 84, "shows": "the A button of the Command layout (KeyPictA, Bc5): never loaded in the recording; hash worked out from the game file", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/Command.Nin_NX_NVN.szs", "yaz0", "sarc:Command.arc", "sarc:timg/__Combined.bntx", "bntx:KeyPictA_00^t"], "confirmed": false}},
           "command_b": {"hash": "ADA1B6509453E402", "format": "Bc5Unorm", "width": 84, "height": 84, "shows": "the B button of the Command layout (KeyPictB, Bc5): likewise", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/Command.Nin_NX_NVN.szs", "yaz0", "sarc:Command.arc", "sarc:timg/__Combined.bntx", "bntx:KeyPictB_00^t"], "confirmed": false}},
           "disc_a": {"hash": "4B8803DCCEB352A8", "format": "Bc5Unorm", "width": 83, "height": 83, "shows": "the A disc on the controller pictures of the Button Settings pages (KeyPictSetUpA; also in SetUpBtnDL)", "source": {"file": "romfs/Pack/Layout.pack", "chain": ["sarc:Layout/SetUpBtn.Nin_NX_NVN.szs", "yaz0", "sarc:SetUpBtn.arc", "sarc:timg/__Combined.bntx", "bntx:KeyPictSetUpA_00^t"], "confirmed": true}},
@@ -28,8 +26,6 @@
         "entries": [
           {"group": "prompt A/B", "name": "the prompts' A shown as B", "texture": "prompt_a", "replace_with": "prompt_b"},
           {"group": "prompt A/B", "name": "the prompts' B shown as A", "texture": "prompt_b", "replace_with": "prompt_a"},
-          {"group": "prompt X/Y", "name": "the prompts' X shown as Y", "texture": "prompt_x", "replace_with": "prompt_y"},
-          {"group": "prompt X/Y", "name": "the prompts' Y shown as X", "texture": "prompt_y", "replace_with": "prompt_x"},
           {"group": "Command A/B", "name": "the Command layout's A shown as B", "texture": "command_a", "replace_with": "command_b"},
           {"group": "Command A/B", "name": "the Command layout's B shown as A", "texture": "command_b", "replace_with": "command_a"},
           {"group": "disc A/B", "name": "the A disc shown as B", "texture": "disc_a", "replace_with": "disc_b"},

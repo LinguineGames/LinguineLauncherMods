@@ -48,7 +48,8 @@ sheets' plain letters.
 ## What it does not cover
 
 - **X and Y prompts in the KeyPict style** do not exist in the game file (PaKeyAssign holds only KeyPictA and
-  KeyPictB): the mod file names them with no hash, so nothing is expected to be missing.
+  KeyPictB): the mod file does not name them (it did once, with no hash, which left the mod marked as built
+  in part for a group that can never have a source).
 - **The Command layout's KeyPictA and KeyPictB** (Bc5Unorm 84x84; the layout also has a KeyPictY) were never loaded
   in the recording; their hashes in the mod file are worked out from the game file (unswizzled with the file's own
   block height, the same way every recorded texture here matched), not seen by the core. The group builds once a
