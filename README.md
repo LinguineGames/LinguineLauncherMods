@@ -48,7 +48,7 @@ replacement, its archive part as files laid over the game.
 | [switch/luigis-mansion-3-xbox-prompts](mods/switch/luigis-mansion-3-xbox-prompts/README.md) | Luigi's Mansion 3 | yes |
 | [switch/metroid-prime-remastered-xbox-prompts](mods/switch/metroid-prime-remastered-xbox-prompts/README.md) | Metroid Prime Remastered | yes |
 | [switch/zelda-links-awakening-xbox-prompts](mods/switch/zelda-links-awakening-xbox-prompts/README.md) | The Legend of Zelda: Link's Awakening | yes |
-| [switch/kirby-forgotten-land-xbox-prompts](mods/switch/kirby-forgotten-land-xbox-prompts/README.md) | Kirby and the Forgotten Land (archive and texture parts) | not yet |
+| [switch/kirby-forgotten-land-xbox-prompts](mods/switch/kirby-forgotten-land-xbox-prompts/README.md) | Kirby and the Forgotten Land (archive and texture parts) | yes |
 
 No mod yet, and why: [Yoshi's Crafted World](notes/yoshis-crafted-world.md),
 [The Legend of Zelda: Tears of the Kingdom](notes/zelda-totk.md) (a font glyph swap approved for later),
