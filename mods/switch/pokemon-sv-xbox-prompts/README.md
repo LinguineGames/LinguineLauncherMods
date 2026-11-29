@@ -95,17 +95,42 @@ The core log: `Texture replacement: 8 textures from "...Scarlet Xbox prompts\tex
 (B) Back, then (B) Change Moves, (X) Rearrange Moves, (A) Back; Rotom Phone (Y) exit and (X) →, then (X) exit
 and (Y) →.
 
-## Where the textures live in the game file (`source`): none, Oodle
+## Where the textures live in the game file (`source`)
 
+Read 2026-11-29 from the person's Violet and Scarlet, each base v0 with the 4.0.0 update (the version recorded).
 Violet keeps nearly the whole romfs in Game Freak's `romfs/arc/data.trpfs` (8 GB in Violet 4.0.0), with its index
-`romfs/arc/data.trpfd`: a FlatBuffers table of file hashes, the names of 23,589 `.trpak` packs, which pack holds each
-file, and each pack's size; `data.trpfs` begins `ONEPACK` and ends with a table of the packs' hashes and offsets. A
-`.trpak` is a FlatBuffers table of files, each with a compression kind, a size and its bytes. Thirteen packs read from
-across Violet 4.0.0's file (110 files) give every file compression kind 3, whose bytes begin `8C 06`: **Oodle Kraken**, RAD Game Tools' proprietary
-compression. No chain step follows it, and none is planned (the type takes no proprietary library), so the
-textures have no `source`: the mod is built from a recording only, and with no source for any group the games are
-hidden in the launcher. Scarlet's file was not read; it is expected to be the same.
+`romfs/arc/data.trpfd` beside it; Scarlet's index is byte for byte Violet's. Every table is FlatBuffers:
 
-Not checked: whether any of the button textures sits in a pack of another compression kind (no uncompressed or
-zstd file was met in those thirteen), and which packs hold them (the packs' hashes in `data.trpfs` are not the
-FNV-1a 64 of their names as `data.trpfd` spells them, so no pack was found by name).
+- **The TRPFD**: the hashes of 408,641 files (sorted), the names of 23,589 `.trpak` packs, which pack holds each file
+  (left out for pack 0: FlatBuffers' default), and each pack's size.
+- **The TRPFS**: `ONEPACK`, a zero, its table's offset, then the packs; the table: the packs' hashes (sorted) and
+  their offsets.
+- **A TRPAK**: its files' hashes and, for each, how it is stored (3 Oodle Kraken, 255 as it is), its size unpacked
+  and its bytes.
+
+**The hash** is FNV-1a 64 with Game Freak's own offset basis, `0xCBF29CE484222645` (the standard one ends `…2325`,
+which is why the packs' hashes did not match before): of a file's path (`appli/data/title/title_body_b_00.arc`), and
+of a pack's name as the index spells it (`arc/applidatatitletitle_body_b_00.arc.trpak`, the path of one of its files
+with the slashes left out). All 23,589 pack names hash to the TRPFS's table.
+
+The prompts are in the layouts: each `.arc` is a SARC whose `timg/__Combined.bntx` holds the layout's textures, by
+name (`icon_key_a_32px_00^s`). The same textures, with the same hashes, are in dozens of layouts; the sources use
+three language-neutral ones, so a build reads three packs:
+
+| Texture | Name in the BNTX | Layout |
+|---|---|---|
+| `a_small`, `b_small`, `x_small`, `y_small` | `icon_key_a_32px_00^s` (`b`, `x`, `y`) | `appli/data/picnic/picnic_wash_00.arc` |
+| `a_medium` | `icon_key_a_40px_00^s` | `appli/data/picnic/picnic_wash_00.arc` |
+| `a_large`, `y_large` | `icon_key_a_52px_00^t`, `icon_key_y_52px_00^t` | `appli/data/hud_buttonguide/hud_buttonguide_top_00.arc` |
+| `title` | `grptext_title_pressbutton_00^t` | `appli/data/title/title_body_b_00.arc` |
+
+Each chain is `["trpfs:<layout>", "trpak:<layout>", "sarc:timg/__Combined.bntx", "bntx:<name>"]` on
+`romfs/arc/data.trpfs`. The files are Oodle Kraken, decompressed by the RyuLinguine core's own decoder (written from a
+specification, no Oodle library); it unpacked every one of the 8,444 files of the 1,233 `appli` packs read, none
+refused. Every source was confirmed by its hash in Violet and Scarlet 4.0.0.
+
+**In the game file, never recorded**: the layouts also hold a tinted B (`icon_key_b_52px_00^t`, `5519720EDD56FA28`),
+a tinted X (`icon_key_x_52px_00^t`, `7FB59F77481B659D`), a 40x40 X (`icon_key_x_40px_00^s`, `0B7B506D457CBD49`) and a
+40x40 Y (`icon_key_y_40px_00^s`, `7F34251640C5536F`), hashed as the core hashes them; no 40x40 B was found in any
+layout. They are not filled in here: doing so would change what the mod does (the tinted A and Y could take their
+partners whole rather than drawn), a choice for the mod's makers.
