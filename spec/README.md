@@ -68,6 +68,7 @@ ignored.
 | `kinds` | array of 1 or more strings | yes | The kinds of mod it holds, by the ids its types' core declares (`textures`, `files`), as its mod file's parts give them. Must be among its types' kinds in `known.json`. |
 | `revision` | integer, at least 1 | yes | Raised by one whenever anything in the mod's folder changes that a build reads. A launcher offers to build again where the list's revision is above the one built. |
 | `affects_play` | boolean | no; `true` when absent | For netplay: whether the mod changes how the game plays. Absent counts as affecting play; a texture mod says `false`. The core's own answer about the built mod still wins. |
+| `min_launcher` | string, three whole numbers (`0.1.1483`) | no; none when absent | The least launcher that can use the mod. A launcher older than that lists the mod, says it needs a newer launcher, and never builds it. A launcher that does not know this field ignores it, so it only protects players on launchers new enough to read it. |
 | `authors` | array of strings, each 1 to 60 characters | no | Who made it, as they wish to be named. |
 
 Not in `mod.json`, on purpose, each fact written once:

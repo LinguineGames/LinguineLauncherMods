@@ -48,6 +48,7 @@
     },
     "revision": { "description": "Raised by one whenever anything in the mod's folder changes that a build reads.", "type": "integer", "minimum": 1 },
     "affects_play": { "description": "For netplay; true when absent. A texture mod says false.", "type": "boolean" },
+    "min_launcher": { "description": "The least launcher that can use the mod, as three whole numbers (0.1.1483). A launcher older than that lists the mod, says it needs a newer launcher, and never builds it. A launcher that does not know this field ignores it.", "type": "string", "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,6})$" },
     "authors": {
       "description": "Who made it, as they wish to be named.",
       "type": "array",
